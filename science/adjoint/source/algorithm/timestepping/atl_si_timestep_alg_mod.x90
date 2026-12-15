@@ -63,7 +63,7 @@ module atl_si_timestep_alg_mod
   use mixing_config_mod,                   only: smagorinsky
   use sci_enforce_bc_kernel_mod,           only: enforce_bc_kernel_type
   use timing_mod,                          only: start_timing, stop_timing, &
-                                                 tik, LPROF
+                                                 tik, lprof_algorithm
   use transport_enumerated_types_mod,      only: direction_3d, direction_h, direction_v
 
   implicit none
@@ -357,7 +357,7 @@ contains
     character(len=str_def)                             :: prime_mesh_name
     integer(tik)                                       :: id
 
-    if ( LPROF ) call start_timing( id, 'atl_semi_implicit_timestep' )
+    if ( lprof_algorithm ) call start_timing( id, 'atl_semi_implicit_timestep' )
 
     cast_dt = real( modeldb%clock%get_seconds_per_step(), r_def )
 
@@ -849,7 +849,7 @@ contains
                  setval_X( rho, self%state(igh_d) ),   &
                  setval_X( exner, self%state(igh_p) ) )
 
-    if ( LPROF ) call stop_timing( id, 'atl_semi_implicit_timestep' )
+    if ( lprof_algorithm ) call stop_timing( id, 'atl_semi_implicit_timestep' )
 
   end subroutine step
 

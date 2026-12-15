@@ -12,7 +12,7 @@ module conv_diags_mod
 
   use constants_mod,       only: l_def
   use field_mod,           only: field_type
-  use timing_mod,          only: start_timing, stop_timing, tik, LPROF
+  use timing_mod,          only: start_timing, stop_timing, tik, lprof_diagnostics
   use icao_heights_kernel_mod,    only: icao_heights_kernel_type
   use planet_constants_mod,       only: g_over_r_def
   use initialise_diagnostics_mod, only : init_diag => init_diagnostic_field, &
@@ -179,7 +179,7 @@ contains
     logical(l_def) :: ignore
     integer(tik)   :: id
 
-    if ( LPROF ) call start_timing( id, 'diags.conv' )
+    if ( lprof_diagnostics ) call start_timing( id, 'diags.conv' )
 
     ! Convective diagnostics - 2d
     deep_in_col_flag = init_diag(deep_in_col, 'convection__deep_in_col')
@@ -346,7 +346,7 @@ contains
       call invoke( setval_c(shallow_in_col, 0.0_r_def) )
     end if
 
-    if ( LPROF ) call stop_timing( id, 'diags.conv' )
+    if ( lprof_diagnostics ) call stop_timing( id, 'diags.conv' )
 
   end subroutine initialise_diags_for_conv
 
@@ -490,7 +490,7 @@ contains
                                        lowest_cloud_top_icao_height
     integer( tik )  :: id
 
-    if ( LPROF ) call start_timing( id, 'diags.conv' )
+    if ( lprof_diagnostics ) call start_timing( id, 'diags.conv' )
 
     ! Prognostic fields
     call cca%write_field('convection__cca')
@@ -589,7 +589,7 @@ contains
     if (dth_conv_noshal_flag) call dth_conv_noshal%write_field()
     if (dmv_conv_noshal_flag) call dmv_conv_noshal%write_field()
 
-    if ( LPROF ) call stop_timing( id, 'diags.conv' )
+    if ( lprof_diagnostics ) call stop_timing( id, 'diags.conv' )
 
   end subroutine output_diags_for_conv
 

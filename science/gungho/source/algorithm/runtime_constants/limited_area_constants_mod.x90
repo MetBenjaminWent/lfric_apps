@@ -36,7 +36,7 @@ module limited_area_constants_mod
   use mesh_collection_mod,               only: mesh_collection
   use mesh_mod,                          only: mesh_type
   use timing_mod,                        only: start_timing, stop_timing, &
-                                               tik, LPROF
+                                               tik, lprof_algorithm
 
   ! Configuration
   use boundaries_config_mod,             only: normal_only, lbc_method, &
@@ -166,7 +166,7 @@ contains
     integer(tik)     :: id
 
     ! Temporary mask fields to point to those in inventories
-    if ( LPROF ) call start_timing( id, 'runtime_constants.limited_area' )
+    if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.limited_area' )
 
     ! Point to the correct inventories
     if (use_fe) then
@@ -258,7 +258,7 @@ contains
 
     if (run_log_level == run_log_level_debug) call list_mask_fields()
 
-    if ( LPROF ) call stop_timing( id, 'runtime_constants.limited_area' )
+    if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.limited_area' )
 
   end subroutine create_standard_masks
 
@@ -297,7 +297,7 @@ contains
     integer(kind=i_def)                  :: k_h, k_v
     integer(tik)                         :: id
 
-    if ( LPROF ) call start_timing( id, 'runtime_constants.limited_area' )
+    if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.limited_area' )
 
     ! Point to the correct inventories
     if (use_fe) then
@@ -356,7 +356,7 @@ contains
     ! Return function space chain to its position
     call multigrid_function_space_chain%set_current(current_fs_id)
 
-    if ( LPROF ) call stop_timing( id, 'runtime_constants.limited_area' )
+    if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.limited_area' )
   end subroutine
 
   !> @brief Write out the name of each mask in the mask field collection
@@ -691,14 +691,14 @@ contains
       ! Create constant if it doesn't already exist
       mask_r_def => get_mask_fe(space, mesh_id, finest_mesh_name)
 
-      if ( LPROF ) call start_timing( id, 'runtime_constants.limited_area' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.limited_area' )
 
       fs => function_space_collection%get_fs(mesh, element_order_h, &
                                              element_order_v, space)
       call inventory%add_field(mask_r_solver, fs, mesh)
       call invoke( real_to_real_x(mask_r_solver, mask_r_def) )
 
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.limited_area' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.limited_area' )
     end if
 
     ! Return constant
@@ -755,7 +755,7 @@ contains
 
     if (.not. constant_exists) then
       ! Create constant if it doesn't already exist
-      if ( LPROF ) call start_timing( id, 'runtime_constants.limited_area' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.limited_area' )
 
       ! Check if this is the finest mesh
       finest_mesh => mesh_collection%get_mesh(finest_mesh_name)
@@ -769,7 +769,7 @@ contains
       call create_standard_masks(mesh, use_fe=.true., &
                                  finest_mesh_name=finest_mesh_name)
 
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.limited_area' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.limited_area' )
     end if
 
     ! Return constant
@@ -820,7 +820,7 @@ contains
 
     if (.not. constant_exists) then
       ! Create constant if it doesn't already exist
-      if ( LPROF ) call start_timing( id, 'runtime_constants.limited_area' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.limited_area' )
 
       ! Check if this is the finest mesh
       finest_mesh => mesh_collection%get_mesh(finest_mesh_name)
@@ -834,7 +834,7 @@ contains
       call create_standard_masks(mesh, use_fe=.false., &
                                  finest_mesh_name=finest_mesh_name)
 
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.limited_area' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.limited_area' )
     end if
 
     ! Return constant
@@ -906,7 +906,7 @@ contains
       onion_layers => get_onion_layers(mesh_id, finest_mesh_name)
       chi => get_coordinates(mesh)
 
-      if ( LPROF ) call start_timing( id, 'runtime_constants.limited_area' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.limited_area' )
 
       fs => function_space_collection%get_fs(mesh, element_order_h, &
                                              element_order_v, space)
@@ -920,7 +920,7 @@ contains
       end if
       call mask_collection%add_field( mask_ptr )
 
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.limited_area' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.limited_area' )
     end if
 
     ! Return constant
@@ -986,7 +986,7 @@ contains
       onion_layers => get_onion_layers(mesh_id, finest_mesh_name)
       chi => get_coordinates(mesh)
 
-      if ( LPROF ) call start_timing( id, 'runtime_constants.limited_area' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.limited_area' )
 
       fs => function_space_collection%get_fs(mesh, 0, 0, space)
       call inventory%add_field(mask_ptr, fs, mesh, name=field_name)
@@ -999,7 +999,7 @@ contains
       end if
       call mask_collection%add_field( mask_ptr )
 
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.limited_area' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.limited_area' )
     end if
 
     ! Return constant
@@ -1047,7 +1047,7 @@ contains
 
       if (prime_mesh%get_id() == finest_mesh%get_id()) then
 
-        if ( LPROF ) call start_timing( id, 'runtime_constants.limited_area' )
+        if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.limited_area' )
 
         ! Onion layers are only defined for lowest order finite elements
         w3_fs => function_space_collection%get_fs(                             &
@@ -1068,7 +1068,7 @@ contains
           call mask_collection%initialise(name='mask_collection')
         end if
         call mask_collection%add_field( onion_layers )
-        if ( LPROF ) call stop_timing( id, 'runtime_constants.limited_area' )
+        if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.limited_area' )
 
       else
         call log_event('Onion layers only implemented on finest mesh', LOG_LEVEL_ERROR)
@@ -1134,7 +1134,7 @@ contains
       onion_layers => get_onion_layers(mesh_id, finest_mesh_name)
       chi => get_coordinates(mesh)
 
-      if ( LPROF ) call start_timing( id, 'runtime_constants.limited_area' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.limited_area' )
 
       fs => function_space_collection%get_fs(mesh, element_order_h, &
                                              element_order_v, space)
@@ -1148,7 +1148,7 @@ contains
       end if
       call mask_collection%add_field( mask_ptr )
 
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.limited_area' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.limited_area' )
     end if
 
     ! Return constant

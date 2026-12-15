@@ -35,7 +35,7 @@ contains
   subroutine fsd_condensate_alg( config, f_arr, cloud_fields, convection_fields )
 
     use fsd_condensate_kernel_mod, only: fsd_condensate_kernel_type
-    use timing_mod,                only: start_timing, stop_timing, tik, LPROF
+    use timing_mod,                only: start_timing, stop_timing, tik, lprof_algorithm
 
     implicit none
 
@@ -56,7 +56,7 @@ contains
     type( mesh_type), pointer   :: mesh
     integer(tik)                :: id
 
-    if ( LPROF ) call start_timing( id, 'cloud.fsd_condensate' )
+    if ( lprof_algorithm ) call start_timing( id, 'cloud.fsd_condensate' )
 
     ! Unpack fields
     call cloud_fields%get_field('area_fraction', area_fraction)
@@ -82,7 +82,7 @@ contains
 
     nullify( mesh )
 
-    if ( LPROF ) call stop_timing( id, 'cloud.fsd_condensate' )
+    if ( lprof_algorithm ) call stop_timing( id, 'cloud.fsd_condensate' )
 
   end subroutine fsd_condensate_alg
 

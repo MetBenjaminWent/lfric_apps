@@ -25,7 +25,7 @@ module tl_bdy_lyr_alg_mod
                                                  L_0_m
   use derived_config_mod,                  only: bundle_size
   use field_indices_mod,                   only: igh_d
-  use timing_mod,                          only: start_timing, stop_timing, tik, LPROF
+  use timing_mod,                          only: start_timing, stop_timing, tik, lprof_algorithm
   use mesh_mod,                            only: mesh_type
   use fs_continuity_mod,                   only: W2, W3, Wtheta
   use tl_compute_qe_kernel_mod,            only: tl_compute_qe_kernel_type
@@ -81,7 +81,7 @@ subroutine tl_bdy_lyr_alg(modeldb, u_bl_inc, u, ls_state, dt)
 
   integer(kind=tik) :: id
 
-  if (LPROF) call start_timing(id, 'tl_bdy_lyr_alg')
+  if ( lprof_algorithm ) call start_timing(id, 'tl_bdy_lyr_alg')
 
   ls_fields => modeldb%fields%get_field_collection('ls_fields')
   call ls_fields%get_field('ls_land_fraction', ls_land_fraction)
@@ -137,7 +137,7 @@ subroutine tl_bdy_lyr_alg(modeldb, u_bl_inc, u, ls_state, dt)
                                     face_selector_ns, &
                                     blevs_m))
 
-  if (LPROF) call stop_timing(id, 'tl_bdy_lyr_alg')
+  if ( lprof_algorithm ) call stop_timing(id, 'tl_bdy_lyr_alg')
 
 end subroutine tl_bdy_lyr_alg
 

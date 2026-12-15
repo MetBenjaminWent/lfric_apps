@@ -37,7 +37,7 @@ module init_gungho_lbcs_alg_mod
   use mr_indices_mod,                  only: nummr,             &
                                              mr_names
   use timing_mod,                      only: start_timing, stop_timing, &
-                                             tik, LPROF
+                                             tik, lprof_algorithm
   use masked_minmax_alg_mod,           only: log_field_masked_minmax
 
   implicit none
@@ -164,7 +164,7 @@ module init_gungho_lbcs_alg_mod
 
     integer(i_def) :: lbc_option
 
-    if ( LPROF ) call start_timing( id, 'init_lbcs' )
+    if ( lprof_algorithm ) call start_timing( id, 'init_lbcs' )
 
     nullify(lbc_v_u)
 
@@ -196,7 +196,7 @@ module init_gungho_lbcs_alg_mod
 
     end if
 
-    if ( LPROF ) call stop_timing( id, 'init_lbcs' )
+    if ( lprof_algorithm ) call stop_timing( id, 'init_lbcs' )
 
   end subroutine init_lbcs_file_alg
 
@@ -221,7 +221,7 @@ module init_gungho_lbcs_alg_mod
 
     integer(i_def) :: lbc_option
 
-    if ( LPROF ) call start_timing( id, 'update_lbcs' )
+    if ( lprof_algorithm ) call start_timing( id, 'update_lbcs' )
 
     nullify(lbc_v_u)
 
@@ -248,7 +248,7 @@ module init_gungho_lbcs_alg_mod
     ! Define boundary_u_driving
     call define_boundary_u( config, lbc_fields )
 
-    if ( LPROF ) call stop_timing( id, 'update_lbcs' )
+    if ( lprof_algorithm ) call stop_timing( id, 'update_lbcs' )
 
   end subroutine update_lbcs_file_alg
 

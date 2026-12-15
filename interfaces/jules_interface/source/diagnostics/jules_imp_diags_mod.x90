@@ -17,7 +17,7 @@ module jules_imp_diags_mod
                                          n_sea_ice_tile, first_sea_ice_tile
   use sci_weighted_ave_kernel_mod, only: weighted_ave_kernel_type
   use timing_mod,                  only: start_timing, stop_timing, &
-                                         tik, LPROF
+                                         tik, lprof_diagnostics
 
   use initialise_diagnostics_mod,  only: init_diag => init_diagnostic_field, &
                                          samp_diag => diagnostic_to_be_sampled
@@ -294,7 +294,7 @@ contains
        land_mean_latent_heat, ssi_mean_heat_flux, ssi_mean_latent_heat
   integer( tik )     :: id
 
-  if ( LPROF ) call start_timing( id, 'diags.jules_imp' )
+  if ( lprof_diagnostics ) call start_timing( id, 'diags.jules_imp' )
 
   ! Output prognostic fields - always output these on 2nd loop
   if (loop == 2) then
@@ -419,7 +419,7 @@ contains
 
   end if
 
-  if ( LPROF ) call stop_timing( id, 'diags.jules_imp' )
+  if ( lprof_diagnostics ) call stop_timing( id, 'diags.jules_imp' )
 
   end subroutine output_diags_for_jules_imp
 end module jules_imp_diags_mod

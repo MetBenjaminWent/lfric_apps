@@ -11,7 +11,7 @@ module bl_imp_diags_mod
   use constants_mod,             only: l_def
   use field_mod,                 only: field_type
   use physics_mappings_alg_mod,  only: map_physics_winds
-  use timing_mod,                only: start_timing, stop_timing, tik, LPROF
+  use timing_mod,                only: start_timing, stop_timing, tik, lprof_diagnostics
 
   use initialise_diagnostics_mod, only : init_diag => init_diagnostic_field, &
                                          samp_diag => diagnostic_to_be_sampled
@@ -100,7 +100,7 @@ contains
     type( field_type ), intent(inout) :: ustar_implicit
     integer( tik )                    :: id
 
-    if ( LPROF ) call start_timing( id, 'diags.bl_imp' )
+    if ( lprof_diagnostics ) call start_timing( id, 'diags.bl_imp' )
 
     ! Genuine turbulence diagnostics
     ! 3D fields in wtheta space
@@ -136,7 +136,7 @@ contains
     tauy_flag = init_diag(tauy, 'turbulence__tauy', activate=.true.)
     ustar_implicit_flag = init_diag(ustar_implicit, 'surface__ustar_implicit', activate=.true.)
 
-    if ( LPROF ) call stop_timing( id, 'diags.bl_imp' )
+    if ( lprof_diagnostics ) call stop_timing( id, 'diags.bl_imp' )
 
   end subroutine initialise_diags_for_bl_imp
 
@@ -227,7 +227,7 @@ contains
     logical( l_def ) :: ignore
     integer( tik )   :: id
 
-    if ( LPROF ) call start_timing( id, 'diags.bl_imp' )
+    if ( lprof_diagnostics ) call start_timing( id, 'diags.bl_imp' )
 
     ! Output prognostic fields
     call dtheta_bl%write_field('turbulence__dtheta_bl')
@@ -330,7 +330,7 @@ contains
     if (pseudotauy_flag) call pseudotauy%write_field()
     if (ustar_implicit_flag) call ustar_implicit%write_field()
 
-    if ( LPROF ) call stop_timing( id, 'diags.bl_imp' )
+    if ( lprof_diagnostics ) call stop_timing( id, 'diags.bl_imp' )
 
   end subroutine output_diags_for_bl_imp
 end module bl_imp_diags_mod

@@ -26,7 +26,7 @@ use sw_mts_kernel_mod,       only: sw_mts_kernel_type
 use lw_kernel_mod,           only: lw_kernel_type
 use lw_inc_kernel_mod,       only: lw_inc_kernel_type
 use lw_mts_kernel_mod,       only: lw_mts_kernel_type
-use timing_mod,              only: start_timing, stop_timing, tik, LPROF
+use timing_mod,              only: start_timing, stop_timing, tik, lprof_algorithm
 use log_mod,                 only: log_event, LOG_LEVEL_DEBUG, LOG_LEVEL_INFO
 use log_field_alg_mod,       only: log_field_alg
 use lfric_xios_write_mod,    only: write_field_generic
@@ -504,7 +504,7 @@ subroutine radiation_alg(config, dtheta_rad, theta, exner, mr, moist_dyn,     &
 
   end if
 
-  if ( LPROF ) call start_timing( id_sw, 'radiation.sw' )
+  if ( lprof_algorithm ) call start_timing( id_sw, 'radiation.sw' )
   if (rad_this_tstep) then
     ! --------------------------------------------------
     ! Radiation time-step: full calculation of SW fluxes
@@ -608,8 +608,8 @@ subroutine radiation_alg(config, dtheta_rad, theta, exner, mr, moist_dyn,     &
   call log_field_alg( sw_up_tile,          LOG_LEVEL_DEBUG )
   call log_field_alg( sw_up_blue_tile,     LOG_LEVEL_DEBUG )
 
-  if ( LPROF ) call stop_timing( id_sw, 'radiation.sw' )
-  if ( LPROF ) call start_timing( id_lw, 'radiation.lw' )
+  if ( lprof_algorithm ) call stop_timing( id_sw, 'radiation.sw' )
+  if ( lprof_algorithm ) call start_timing( id_lw, 'radiation.lw' )
 
   if (rad_this_tstep) then
     ! --------------------------------------------------
@@ -691,7 +691,7 @@ subroutine radiation_alg(config, dtheta_rad, theta, exner, mr, moist_dyn,     &
   call log_field_alg( lw_down_surf,         LOG_LEVEL_DEBUG )
   call log_field_alg( lw_up_tile,           LOG_LEVEL_DEBUG )
 
-  if ( LPROF ) call stop_timing( id_lw, 'radiation.lw' )
+  if ( lprof_algorithm ) call stop_timing( id_lw, 'radiation.lw' )
 
   ! first calculate the total temperature increment
   dt_again=dt

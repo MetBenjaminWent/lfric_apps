@@ -20,7 +20,7 @@ module mol_consistent_alg_mod
   use mesh_collection_mod,            only: mesh_collection
   use r_tran_field_mod,               only: r_tran_field_type
   use timing_mod,                     only: start_timing, stop_timing, &
-                                            tik, LPROF
+                                            tik, lprof_algorithm
 
   ! Algorithms and transport code
   use advective_and_flux_alg_mod,     only: advective_and_flux_alg
@@ -111,7 +111,7 @@ module mol_consistent_alg_mod
 
     type(config_type), pointer :: config
 
-    if ( LPROF ) call start_timing( id, 'transport.mol_consistent' )
+    if ( lprof_algorithm ) call start_timing( id, 'transport.mol_consistent' )
 
     ! ------------------------------------------------------------------------ !
     ! Extract pre-existing objects and initialise temporary fields
@@ -350,7 +350,7 @@ module mol_consistent_alg_mod
     if ( allocated( rk_field ) ) deallocate( rk_field )
     if ( allocated( rk_weights ) ) deallocate( rk_weights )
 
-    if ( LPROF ) call stop_timing( id, 'transport.mol_consistent' )
+    if ( lprof_algorithm ) call stop_timing( id, 'transport.mol_consistent' )
 
   end subroutine mol_consistent_alg
 

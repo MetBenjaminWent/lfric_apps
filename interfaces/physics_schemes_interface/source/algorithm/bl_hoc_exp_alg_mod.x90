@@ -34,7 +34,7 @@ module bl_hoc_exp_alg_mod
   use bl_option_mod,                 only: l_calc_tau_at_p
   use um_sizes_init_mod,             only: um_sizes_init
 
-  use timing_mod,           only: start_timing, stop_timing, tik, LPROF
+  use timing_mod,           only: start_timing, stop_timing, tik, lprof_algorithm
   use log_mod,              only: log_event, LOG_LEVEL_DEBUG
   use mesh_mod,             only: mesh_type
   use model_clock_mod,      only: model_clock_type
@@ -205,7 +205,7 @@ contains
     logical(l_def), parameter :: sw_off = .false.
     logical(l_def), parameter :: sw_on = .true.
 
-    if ( LPROF ) call start_timing( id, 'bl.explicit' )
+    if ( lprof_algorithm ) call start_timing( id, 'bl.explicit' )
 
     nullify(exner_in_wth, rho_in_wth, wetrho_in_wth, wetrho_in_w3,             &
             wetrho_in_w2, u_in_w3, v_in_w3, w_in_wth, shear, visc_h, visc_m,   &
@@ -412,13 +412,13 @@ contains
     call um_sizes_init(1_i_def)
 
     if (config%jules_surface%formdrag() == formdrag_dist_drag) then
-      if ( LPROF ) call stop_timing( id, 'bl.explicit' )
+      if ( lprof_algorithm ) call stop_timing( id, 'bl.explicit' )
       call theta%copy_field_properties(fd_tauz)
       call invoke(setval_c(fd_tauz, 0.0_r_def))
       ! Calculate form drag stress in w2
       call set_wind(config,fd_tau_w2,fd_taux,fd_tauy,fd_tauz)
       call invoke(inc_X_divideby_Y(fd_tau_w2, dA))
-      if ( LPROF ) call start_timing( id, 'bl.explicit' )
+      if ( lprof_algorithm ) call start_timing( id, 'bl.explicit' )
     end if
 
     call invoke(bl_hoc_exp_du_kernel_type(4_i_def,                             &
@@ -457,7 +457,7 @@ contains
                                             face_selector_ns) )
     end if
 
-    if ( LPROF ) call stop_timing( id, 'bl.explicit' )
+    if ( lprof_algorithm ) call stop_timing( id, 'bl.explicit' )
 
     call print_field_stats_alg(config, tke_bl, LOG_LEVEL_DEBUG, name="tke_bl")
     if ( config%blayer%bdy_tke() /= bdy_tke_deardorff ) then

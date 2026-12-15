@@ -25,7 +25,8 @@ program gravity_wave
   use log_mod,                 only: log_event,       &
                                      log_level_trace, &
                                      log_scratch_space
-  use timing_mod,              only: init_timing, final_timing
+  use timing_wrapper_mod,      only: initialise_timing, &
+                                     finalise_timing
 
   implicit none
 
@@ -53,11 +54,14 @@ program gravity_wave
                     modeldb%mpi%get_comm(), &
                     program_name )
 
-  subroutine_timers = modeldb%config%io%subroutine_timers()
+  subroutine_timers = modeldb%config%profiling%subroutine_timers()
   timer_output_path = modeldb%config%io%timer_output_path()
 
-  call init_timing( modeldb%mpi%get_comm(), subroutine_timers, &
-                    program_name, timer_output_path )
+  call initialise_timing( modeldb%mpi%get_comm(), subroutine_timers, &
+                          modeldb%config%profiling%time_casim(), &
+                          modeldb%config%profiling%time_jules(), &
+                          modeldb%config%profiling%time_socrates(), &
+                          modeldb%config%profiling%time_ukca() )
 
   call init_collections()
   call init_time( modeldb )
@@ -80,7 +84,7 @@ program gravity_wave
 
   call final_time( modeldb )
   call final_collections()
-  call final_timing( program_name )
+  call finalise_timing()
   call final_logger( program_name )
   call final_config()
   call final_comm( modeldb )

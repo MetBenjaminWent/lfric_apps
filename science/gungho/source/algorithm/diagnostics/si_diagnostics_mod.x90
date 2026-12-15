@@ -23,7 +23,7 @@ module si_diagnostics_mod
                                       stochastic_physics_placement_fast
   use physics_mappings_alg_mod, only: map_physics_winds
   use mr_indices_mod,           only: nummr, imr_v, imr_cl, imr_ci, imr_s
-  use timing_mod,               only: start_timing, stop_timing, tik, LPROF
+  use timing_mod,               only: start_timing, stop_timing, tik, lprof_diagnostics
 
   use initialise_diagnostics_mod, only: init_diag => init_diagnostic_field
 
@@ -83,7 +83,7 @@ contains
     logical(l_def) :: ignore
     integer(tik)   :: id
 
-    if ( LPROF ) call start_timing( id, 'diags.dynamics' )
+    if ( lprof_diagnostics ) call start_timing( id, 'diags.dynamics' )
 
     ! Slow physics timestep theta increments
     ! Difference between state at time step n (X_n) and X_after_slow
@@ -248,7 +248,7 @@ contains
       if (dw_solv_flag) call dw_solv%write_field()
     end if
 
-    if ( LPROF ) call stop_timing( id, 'diags.dynamics' )
+    if ( lprof_diagnostics ) call stop_timing( id, 'diags.dynamics' )
 
   end subroutine output_diags_for_si
 

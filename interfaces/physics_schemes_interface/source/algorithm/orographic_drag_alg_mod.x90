@@ -17,7 +17,7 @@ module orographic_drag_alg_mod
   use mr_indices_mod,       only: nummr, imr_v, imr_cl, imr_ci, imr_s
   use microphysics_config_mod, only: microphysics_casim
   use psykal_lite_phys_mod, only: invoke_orographic_drag_kernel
-  use timing_mod,           only: start_timing, stop_timing, tik, LPROF
+  use timing_mod,           only: start_timing, stop_timing, tik, lprof_algorithm
   use log_mod,              only: log_event, LOG_LEVEL_DEBUG
   use mesh_mod,             only: mesh_type
 
@@ -104,7 +104,7 @@ contains
     type( mesh_type ), pointer :: mesh => null()
     integer( tik )            :: id
 
-    if ( LPROF ) call start_timing( id, 'orographic_drag' )
+    if ( lprof_algorithm ) call start_timing( id, 'orographic_drag' )
 
     call log_event( 'slow_physics: Running Orographic drag', LOG_LEVEL_DEBUG )
 
@@ -184,7 +184,7 @@ contains
                 X_divideby_Y (dtheta_orographic_drag, dtemp_orographic_drag, &
                               exner_in_wth) )
 
-    if ( LPROF ) call stop_timing( id, 'orographic_drag' )
+    if ( lprof_algorithm ) call stop_timing( id, 'orographic_drag' )
 
     if (write_diag .and. use_xios_io) then
 

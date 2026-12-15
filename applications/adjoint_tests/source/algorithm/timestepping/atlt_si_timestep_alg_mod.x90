@@ -29,7 +29,7 @@ module atlt_si_timestep_alg_mod
   use moist_dyn_mod,                           only: num_moist_factors, gas_law
   use field_indices_mod,                       only: igh_u, igh_t, igh_d, igh_p
   use timing_mod,                              only: start_timing, stop_timing, &
-                                                     tik, LPROF
+                                                     tik, lprof_algorithm
   use tl_si_timestep_alg_mod,                  only: tl_semi_implicit_alg_init, &
                                                      tl_semi_implicit_alg_step, &
                                                      tl_semi_implicit_alg_final
@@ -103,7 +103,7 @@ contains
     real(kind=r_def), parameter :: eps = 1e-30_r_def
     integer(kind=tik)           :: id
 
-    if ( LPROF ) call start_timing( id, 'atlt_si_timestep_alg' )
+    if ( lprof_algorithm ) call start_timing( id, 'atlt_si_timestep_alg' )
 
     ! --------------------------------------------------------------------------
     ! Setup
@@ -331,7 +331,7 @@ contains
     call tl_semi_implicit_alg_final()
     call atl_si_timestep%finalise()
 
-    if ( LPROF ) call stop_timing( id, 'atlt_si_timestep_alg' )
+    if ( lprof_algorithm ) call stop_timing( id, 'atlt_si_timestep_alg' )
 
   end subroutine atlt_si_timestep_alg
 

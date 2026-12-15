@@ -17,7 +17,7 @@ use io_config_mod,           only: write_diag, use_xios_io
 use sci_geometric_constants_mod,   &
                              only: get_latitude_fv, get_longitude_fv
 use illuminate_kernel_mod,   only: illuminate_kernel_type
-use timing_mod,              only: start_timing, stop_timing, tik, LPROF
+use timing_mod,              only: start_timing, stop_timing, tik, lprof_algorithm, lprof_diagnostics
 
 implicit none
 
@@ -75,7 +75,7 @@ subroutine illuminate_alg(config, radiation_fields, timestep, dt)
 
   if (.not. first_call) then
 
-    if ( LPROF ) call start_timing( id_alg, 'radiation.illuminate' )
+    if ( lprof_algorithm ) call start_timing( id_alg, 'radiation.illuminate' )
 
     call radiation_fields%get_field('cos_zenith_angle',cos_zenith_angle)
     call radiation_fields%get_field('lit_fraction',lit_fraction)
@@ -114,11 +114,11 @@ subroutine illuminate_alg(config, radiation_fields, timestep, dt)
                  latitude, longitude, timestep, dt, &
                  current_year, day_of_year, second_of_day) )
 
-    if ( LPROF ) call stop_timing( id_alg, 'radiation.illuminate' )
+    if ( lprof_algorithm ) call stop_timing( id_alg, 'radiation.illuminate' )
 
     ! Output diagnostics
     if (write_diag .and. use_xios_io) then
-      if ( LPROF ) call start_timing( id_diags, 'diags.illuminate' )
+      if ( lprof_diagnostics ) call start_timing( id_diags, 'diags.illuminate' )
 
       call sin_stellar_declination_rts%write_field(&
         'radiation__sin_stellar_declination_rts')
@@ -130,7 +130,7 @@ subroutine illuminate_alg(config, radiation_fields, timestep, dt)
       call horizon_aspect%write_field('radiation__horizon_aspect')
       call skyview%write_field('radiation__skyview')
 
-      if ( LPROF ) call stop_timing( id_diags, 'diags.illuminate' )
+      if ( lprof_diagnostics ) call stop_timing( id_diags, 'diags.illuminate' )
     end if
 
     nullify( mesh )

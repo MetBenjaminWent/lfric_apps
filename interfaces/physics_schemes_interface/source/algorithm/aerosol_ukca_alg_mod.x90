@@ -85,7 +85,7 @@ contains
     use xios,                          only: xios_date, xios_get_current_date, &
                                              xios_date_get_day_of_year
     use timing_mod,                    only: start_timing, stop_timing, &
-                                             tik, LPROF
+                                             tik, LPROF, lprof_algorithm, lprof_diagnostics
     use log_mod,                       only: log_event, LOG_LEVEL_DEBUG
 
     use chemistry_config_mod,          only: chem_scheme,                      &
@@ -1074,7 +1074,7 @@ contains
       ! are only used by chemistry
       if ( l_chem_timestep ) then
 
-        if ( LPROF ) call start_timing( id_photo, 'ukca.photolysis_alg' )
+        if ( lprof_algorithm ) call start_timing( id_photo, 'ukca.photolysis_alg' )
         ! FastJX scheme
         if (photol_scheme == photol_scheme_fastjx )  then
 
@@ -1205,7 +1205,7 @@ contains
 
         end if  ! photol_scheme = fastjx/ prescribed
 
-        if ( LPROF ) call stop_timing( id_photo, 'ukca.photolysis_alg' )
+        if ( lprof_algorithm ) call stop_timing( id_photo, 'ukca.photolysis_alg' )
 
       end if  ! Chem timestep
 
@@ -1235,7 +1235,7 @@ contains
 
     ! Do UKCA time step
 
-    if ( LPROF ) call start_timing( id_chem, 'ukca.chemistry_alg' )
+    if ( lprof_algorithm ) call start_timing( id_chem, 'ukca.chemistry_alg' )
     call invoke(aerosol_ukca_kernel_type( o3p,                                 &
                                           o1d,                                 &
                                           o3,                                  &
@@ -1521,7 +1521,7 @@ contains
                                           emiss_so2_nat,                       &
                                           photol_rates  ))
 
-    if ( LPROF ) call stop_timing( id_chem, 'ukca.chemistry_alg' )
+    if ( lprof_algorithm ) call stop_timing( id_chem, 'ukca.chemistry_alg' )
     call um_sizes_init(1_i_def)
 
     ! Save time for reference at next step
@@ -1541,7 +1541,7 @@ contains
     if ( LPROF ) call stop_timing( id, 'ukca' )
 
     if ( write_diag .and. use_xios_io ) then
-      if ( LPROF ) call start_timing( id_diags, 'diags.ukca' )
+      if ( lprof_diagnostics ) call start_timing( id_diags, 'diags.ukca' )
 
       ! Diagnostic output
 
@@ -1767,7 +1767,7 @@ contains
                                         acc_ins_du,                            &
                                         cor_ins_du )
 
-      if ( LPROF ) call stop_timing( id_diags, 'diags.ukca' )
+      if ( lprof_diagnostics ) call stop_timing( id_diags, 'diags.ukca' )
     end if      ! write diag
 
     nullify( mesh )

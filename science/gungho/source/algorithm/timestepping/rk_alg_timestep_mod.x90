@@ -90,7 +90,7 @@ module rk_alg_timestep_mod
   use mr_indices_mod,                     only: nummr
 
   use timing_mod,                         only: start_timing, stop_timing, &
-                                                tik, LPROF
+                                                tik, lprof_algorithm
   use sci_field_minmax_alg_mod,           only: log_field_minmax
 
   implicit none
@@ -347,7 +347,7 @@ contains
     logical(kind=l_def) :: horizontal_face, vertical_face, cheap_update
     integer(tik)        :: id
 
-    if ( LPROF ) call start_timing( id, 'rk_alg' )
+    if ( lprof_algorithm ) call start_timing( id, 'rk_alg' )
     qr => get_qr_fe(self%config)
     mesh => theta%get_mesh()
     reference_element => mesh%get_reference_element()
@@ -487,7 +487,7 @@ contains
     nullify( geopotential, chi, panel_id, m3_inv, &
              mesh, reference_element, qr )
 
-    if ( LPROF ) call stop_timing( id, 'rk_alg' )
+    if ( lprof_algorithm ) call stop_timing( id, 'rk_alg' )
 
   end subroutine run_step
 

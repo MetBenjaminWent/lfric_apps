@@ -69,7 +69,7 @@ contains
     use tl_transport_field_mod,          only: tl_transport_field
     use tl_wind_transport_alg_mod,       only: tl_wind_transport_alg
     use timing_mod,                      only: start_timing, stop_timing, &
-                                               tik, LPROF
+                                               tik, lprof_algorithm
 
     implicit none
 
@@ -98,7 +98,7 @@ contains
     type(transport_metadata_type), pointer :: transport_metadata
     type(tl_transport_controller_type)     :: tl_transport_controller
 
-    if ( LPROF ) call start_timing( id, 'tl_transport_control' )
+    if ( lprof_algorithm ) call start_timing( id, 'tl_transport_control' )
 
     ! ======================================================================== !
     ! Pre-transport initialisation tasks
@@ -185,7 +185,7 @@ contains
 
     call tl_transport_controller%finalise()
 
-    if ( LPROF ) call stop_timing( id, 'tl_transport_control' )
+    if ( lprof_algorithm ) call stop_timing( id, 'tl_transport_control' )
 
   end subroutine tl_transport_control_alg
 

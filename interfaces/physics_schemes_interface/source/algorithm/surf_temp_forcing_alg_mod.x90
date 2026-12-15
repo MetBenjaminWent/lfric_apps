@@ -13,7 +13,7 @@ use log_mod,                       only: log_event, &
                                          LOG_LEVEL_DEBUG, &
                                          LOG_LEVEL_WARNING, &
                                          LOG_LEVEL_ERROR
-use timing_mod,                    only: start_timing, stop_timing, tik, LPROF
+use timing_mod,                    only: start_timing, stop_timing, tik, lprof_algorithm
 use specified_surface_config_mod,  only: surf_temp_forcing, &
                                          surf_temp_forcing_none, &
                                          surf_temp_forcing_int_flux
@@ -48,7 +48,7 @@ contains
     type( field_type ), pointer :: tile_temperature
     integer( tik )              :: id
 
-    if ( LPROF ) call start_timing( id, 'surf_temp_forcing' )
+    if ( lprof_algorithm ) call start_timing( id, 'surf_temp_forcing' )
 
       if (surf_temp_forcing /= surf_temp_forcing_none) then
 
@@ -82,7 +82,7 @@ contains
         end select
       end if
 
-    if ( LPROF ) call stop_timing( id, 'surf_temp_forcing' )
+    if ( lprof_algorithm ) call stop_timing( id, 'surf_temp_forcing' )
 
   end subroutine surf_temp_forcing_alg
 end module surf_temp_forcing_alg_mod

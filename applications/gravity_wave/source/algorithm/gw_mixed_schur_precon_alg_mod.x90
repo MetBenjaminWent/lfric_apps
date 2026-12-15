@@ -91,7 +91,7 @@ module gw_mixed_schur_precon_alg_mod
   use sci_r_solver_field_vector_mod,     only: r_solver_field_vector_type
   use field_indices_mod,                 only: igw_u, igw_p, igw_b
   use timing_mod,                        only: start_timing, stop_timing, &
-                                               tik, LPROF
+                                               tik, lprof_algorithm
   use log_mod,                           only: log_event,       &
                                                LOG_LEVEL_ERROR, &
                                                LOG_LEVEL_INFO,  &
@@ -360,7 +360,7 @@ contains
     integer(tik) :: id
 
 
-    if ( LPROF ) call start_timing( id, 'gw_mixed_schur_precon_alg' )
+    if ( lprof_algorithm ) call start_timing( id, 'gw_mixed_schur_precon_alg' )
 
     select type(x)
     type is(r_solver_field_vector_type)
@@ -407,7 +407,7 @@ contains
 
     nullify( y_vec_u, y_vec_p, y_vec_b )
 
-    if ( LPROF ) call stop_timing( id, 'gw_mixed_schur_precon_alg' )
+    if ( lprof_algorithm ) call stop_timing( id, 'gw_mixed_schur_precon_alg' )
 
   end subroutine apply_gw_mixed_schur_preconditioner
 

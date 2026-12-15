@@ -51,7 +51,7 @@ module transport_constants_mod
   use r_tran_field_mod,                   only: r_tran_field_type
   use sci_field_minmax_alg_mod,           only: get_field_minmax
   use timing_mod,                         only: start_timing, stop_timing, &
-                                                tik, LPROF
+                                                tik, lprof_algorithm
 
   ! Kernels
   use sci_operator_algebra_kernel_mod,    only: operator_setval_x_kernel_type
@@ -194,7 +194,7 @@ contains
     integer(kind=i_def) :: ndata, halo_depth
     integer(tik)        :: id
 
-    if ( LPROF ) call start_timing( id, 'runtime_constants.transport' )
+    if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.transport' )
 
     if (.not. ext_mesh_weights_inventory%is_initialised()) then
       call ext_mesh_weights_inventory%initialise(name="extended_mesh_weights")
@@ -237,7 +237,7 @@ contains
             linear_remap, ndata                                                &
     )
 
-    if ( LPROF ) call stop_timing( id, 'runtime_constants.transport' )
+    if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.transport' )
 
   end subroutine initialise_remap_on_extended_mesh
 
@@ -268,7 +268,7 @@ contains
     integer(kind=i_def) :: geometry
     integer(kind=i_def) :: topology
 
-    if ( LPROF ) call start_timing( id, 'runtime_constants.transport' )
+    if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.transport' )
 
     geometry = mesh%geometry()
     topology = mesh%topology()
@@ -319,7 +319,7 @@ contains
                    int_setval_c(panel_edge_dist(4), MINUS_FAR_AWAY) )
     end if
 
-    if ( LPROF ) call stop_timing( id, 'runtime_constants.transport' )
+    if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.transport' )
 
   end subroutine compute_panel_edge_dists
 
@@ -350,7 +350,7 @@ contains
 
     panel_edge_dist => get_panel_edge_dist(mesh%get_id())
 
-    if ( LPROF ) call start_timing( id, 'runtime_constants.transport' )
+    if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.transport' )
 
     ! Initialise inventories if they haven't already been
     if (.not. panel_edge_coords_x_inventory%is_initialised()) then
@@ -381,7 +381,7 @@ contains
                                                panel_edge_dist,                &
                                                depth, field_depth) )
 
-    if ( LPROF ) call stop_timing( id, 'runtime_constants.transport' )
+    if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.transport' )
 
   end subroutine compute_panel_edge_coords
 
@@ -416,7 +416,7 @@ contains
     integer(kind=i_def) :: ndata, max_halo_depth, remap_depth, cross_depth
     integer(kind=tik)   :: id
 
-    if ( LPROF ) call start_timing( id, 'runtime_constants.transport' )
+    if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.transport' )
 
     ! Set up fields on 2D mesh in multidata W3 space
     mesh => mesh_collection%get_mesh(mesh_id)
@@ -494,7 +494,7 @@ contains
                                 remap_depth)                                   &
     )
 
-    if ( LPROF ) call stop_timing( id, 'runtime_constants.transport' )
+    if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.transport' )
 
   end subroutine compute_panel_edge_weights
 
@@ -520,7 +520,7 @@ contains
     integer(kind=i_def) :: max_halo_depth, cross_depth
     integer(kind=tik)   :: id
 
-    if ( LPROF ) call start_timing( id, 'runtime_constants.transport' )
+    if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.transport' )
 
     ! Set up fields on 2D mesh in multidata W3 space
     mesh => mesh_collection%get_mesh(mesh_id)
@@ -555,7 +555,7 @@ contains
     call invoke_halo_mask_xy_kernel_type(halo_mask_x, halo_mask_y, halo_mask,  &
                                          cross_depth, max_halo_depth)
 
-    if ( LPROF ) call stop_timing( id, 'runtime_constants.transport' )
+    if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.transport' )
 
   end subroutine compute_halo_masks
 
@@ -590,7 +590,7 @@ contains
       call third_dlb_dz_inventory%initialise(name='third_dlb_dz')
     end if
 
-    if ( LPROF ) call start_timing( id, 'runtime_constants.transport' )
+    if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.transport' )
 
     w3_fs => function_space_collection%get_fs(mesh, 0, 0, W3)
 
@@ -604,7 +604,7 @@ contains
 
     call invoke( ffsl_third_dldz_kernel_type(dla_dz, dlb_dz, dz_w3_rtran) )
 
-    if ( LPROF ) call stop_timing( id, 'runtime_constants.transport' )
+    if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.transport' )
 
   end subroutine compute_third_dl_dz
 
@@ -672,7 +672,7 @@ contains
       panel_id => get_panel_id(mesh)
 
       ! Create the object as it doesn't exist yet
-      if ( LPROF ) call start_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.transport' )
 
       w3_fs => function_space_collection%get_fs(mesh,                          &
                                                 element_order_h,               &
@@ -692,7 +692,7 @@ contains
       else
         call invoke( real_to_real_x(detj_r_tran, detj_r_def) )
       end if
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.transport' )
     end if
 
     ! Get existing constant
@@ -757,7 +757,7 @@ contains
       end if
 
       ! Create the object as it doesn't exist yet
-      if ( LPROF ) call start_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.transport' )
 
       detj_direction = 1
       w2_fs => function_space_collection%get_fs(mesh,                          &
@@ -774,7 +774,7 @@ contains
                                                            coord_system ,      &
                                                            scaled_radius,      &
                                                            detj_direction) )
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.transport' )
     end if
 
     ! Get existing constant
@@ -837,7 +837,7 @@ contains
       end if
 
       ! Create the object as it doesn't exist yet
-      if ( LPROF ) call start_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.transport' )
 
       detj_direction = 0
       w2_fs => function_space_collection%get_fs(mesh,                          &
@@ -854,7 +854,7 @@ contains
                                                            coord_system ,      &
                                                            scaled_radius,      &
                                                            detj_direction) )
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.transport' )
     end if
 
     ! Get existing constant
@@ -959,7 +959,7 @@ contains
     if (.not. constant_exists) then
 
       ! Create the object as it doesn't exist yet
-      if ( LPROF ) call start_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.transport' )
 
       w2v_fs => function_space_collection%get_fs(mesh, 0, 0, W2v)
 
@@ -971,7 +971,7 @@ contains
 
       call invoke( ffsl_fourth_dldz_kernel_type(dl_dz, dz_w3_rtran) )
 
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.transport' )
     end if
 
     ! Get existing constant
@@ -1040,7 +1040,7 @@ contains
         mm_r_def => get_mass_matrix_fe(config, mesh, space)
       end if
 
-      if ( LPROF ) call start_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.transport' )
 
       fs => function_space_collection%get_fs(mesh,                             &
                                              element_order_h,                  &
@@ -1050,7 +1050,7 @@ contains
 
       call invoke( operator_setval_x_kernel_type(mm_r_tran, mm_r_def) )
 
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.transport' )
     end if
 
     ! Return existing constant
@@ -1115,7 +1115,7 @@ contains
         mm_inv_r_def => get_inverse_mass_matrix_fe(config, mesh, space)
       end if
 
-      if ( LPROF ) call start_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.transport' )
 
       fs => function_space_collection%get_fs(mesh,                             &
                                              element_order_h,                  &
@@ -1125,7 +1125,7 @@ contains
 
       call invoke( operator_setval_x_kernel_type(mm_inv_r_tran, mm_inv_r_def) )
 
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.transport' )
     end if
 
     ! Return existing constant
@@ -1275,7 +1275,7 @@ contains
       w3_fs => function_space_collection%get_fs( mesh, element_order_h, &
                                                  element_order_v, W3 )
 
-      if ( LPROF ) call start_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.transport' )
         call div%initialise( w3_fs, w2_fs )
         call im3_div%initialise( w3_fs, w2_fs )
         call inventory%add_operator(im3_div_r_tran, w3_fs, w2_fs, mesh)
@@ -1287,7 +1287,7 @@ contains
                                                       rehabilitate, qr),  &
                      operator_x_times_y_kernel_type(im3_div, mm_w3_inv, div),  &
                      operator_setval_x_kernel_type(im3_div_r_tran, im3_div) )
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.transport' )
     end if
 
     call inventory%get_operator(mesh, im3_div_r_tran)
@@ -1764,7 +1764,7 @@ contains
       chi => get_coordinates(mesh)
       panel_id => get_panel_id(mesh)
 
-      if ( LPROF ) call start_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.transport' )
 
       reference_element => mesh%get_reference_element()
 
@@ -1894,7 +1894,7 @@ contains
                                                     qr, qrf) )
       end if
 
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.transport' )
 
     end if
 
@@ -1939,7 +1939,7 @@ contains
     if (.not. constant_exists) then
       height => get_height_fv(config, mesh, Wtheta)
 
-      if ( LPROF ) call start_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.transport' )
       ndata_v = 2*(fv_vertical_order + 1)
       nqp_xyz = fv_vertical_order + 1_i_def
       qr = quadrature_xyoz_type(nqp_xyz, gaussian_quadrature)
@@ -1958,7 +1958,7 @@ contains
                                                        ndata_v,                &
                                                        fv_vertical_order,      &
                                                        qr) )
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.transport' )
     end if
 
     ! Return constant
@@ -2005,7 +2005,7 @@ contains
     if (.not. constant_exists) then
       height => get_height_fv(config, mesh, Wtheta)
 
-      if ( LPROF ) call start_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.transport' )
       vertical_order = fv_vertical_order - 1
       ndata_v = fv_vertical_order
       nqp_xyz = fv_vertical_order + 1_i_def
@@ -2024,7 +2024,7 @@ contains
                                                        ndata_v,                &
                                                        vertical_order,         &
                                                        qr) )
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.transport' )
     end if
 
     ! Return constant
@@ -2122,7 +2122,7 @@ contains
       chi => get_coordinates(mesh)
       panel_id => get_panel_id(mesh)
 
-      if ( LPROF ) call start_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.transport' )
 
       reference_element => mesh%get_reference_element()
 
@@ -2256,7 +2256,7 @@ contains
                                                     qr, qre) )
       end if
 
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.transport' )
 
     end if
 
@@ -2299,7 +2299,7 @@ contains
     if (.not. constant_exists) then
       height => get_height_fv(config, mesh, Wtheta)
 
-      if ( LPROF ) call start_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.transport' )
       vertical_order = fv_vertical_order + 1
       ndata_v = 2*(vertical_order + 1)
       ! Set up function space
@@ -2315,7 +2315,7 @@ contains
                                                       height,                  &
                                                       ndata_v,                 &
                                                       vertical_order) )
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.transport' )
     end if
 
     ! Return constant
@@ -2358,7 +2358,7 @@ contains
     if (.not. constant_exists) then
       height => get_height_fv(config, mesh, Wtheta)
 
-      if ( LPROF ) call start_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.transport' )
       ndata_v = 2*(fv_vertical_order + 1)
       ! Set up function space
       multidata_fs => function_space_collection%get_fs(                        &
@@ -2373,7 +2373,7 @@ contains
                                                       height,                  &
                                                       ndata_v,                 &
                                                       fv_vertical_order) )
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.transport' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.transport' )
     end if
 
     ! Return constant

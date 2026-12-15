@@ -92,7 +92,7 @@ subroutine initialise_infrastructure( self, filename, model_communicator )
   use driver_collections_mod,        only: init_collections
   use driver_config_mod,             only: init_config
   use driver_log_mod,                only: init_logger
-  use timing_mod,                    only: init_timing
+  use timing_wrapper_mod,            only: initialise_timing
   use jedi_lfric_tests_mod,          only: jedi_lfric_tests_required_namelists
   use lfric_mpi_mod,                 only: lfric_comm_type
 
@@ -123,10 +123,13 @@ subroutine initialise_infrastructure( self, filename, model_communicator )
   call init_logger( self%config, lfric_comm, self%jedi_run_name )
 
   ! Initialise timing wrapper
-  subroutine_timers = self%config%io%subroutine_timers()
+  subroutine_timers = self%config%profiling%subroutine_timers()
   timer_output_path = self%config%io%timer_output_path()
-  call init_timing( lfric_comm, subroutine_timers, &
-                    trim(self%jedi_run_name), timer_output_path )
+  call initialise_timing( lfric_comm, subroutine_timers, &
+                          self%config%profiling%time_casim(), &
+                          self%config%profiling%time_jules(), &
+                          self%config%profiling%time_socrates(), &
+                          self%config%profiling%time_ukca() )
 
   self%timers_finalised = .false.
 
@@ -153,13 +156,13 @@ end function get_config
 !>
 subroutine finalise_timers(self)
 
-  use timing_mod,       only: final_timing
+  use timing_wrapper_mod, only: finalise_timing
 
   implicit none
 
   class(jedi_run_type), intent(inout) :: self
 
-  call final_timing( self%jedi_run_name )
+  call finalise_timing()
   self%timers_finalised = .true.
 
 end subroutine finalise_timers
@@ -171,7 +174,7 @@ subroutine finalise(self)
   use driver_collections_mod,        only: final_collections
   use driver_config_mod,             only: final_config
   use driver_log_mod,                only: final_logger
-  use timing_mod,                    only: final_timing
+  use timing_wrapper_mod,            only: finalise_timing
   use jedi_lfric_comm_mod,           only: final_external_comm, &
                                            final_internal_comm
   use lfric_mpi_mod,                 only: destroy_comm
@@ -184,7 +187,7 @@ subroutine finalise(self)
   call final_collections()
 
   ! Finalise subroutine timers
-  if (.not. self%timers_finalised) call final_timing( self%jedi_run_name )
+  if (.not. self%timers_finalised) call finalise_timing()
 
   ! Finalise logger
   call final_logger(self%jedi_run_name)

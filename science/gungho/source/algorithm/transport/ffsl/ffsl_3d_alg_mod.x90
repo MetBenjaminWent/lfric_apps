@@ -21,7 +21,7 @@ module ffsl_3d_alg_mod
   use mesh_mod,                         only: mesh_type
   use r_tran_field_mod,                 only: r_tran_field_type
   use timing_mod,                       only: start_timing, stop_timing, &
-                                              tik, LPROF
+                                              tik, lprof_algorithm
   use transport_constants_mod,          only: get_element_order_h_transport, &
                                               get_element_order_v_transport
 
@@ -136,7 +136,7 @@ contains
     integer(kind=i_def) :: vertical_order
     integer(tik)        :: id
 
-    if ( LPROF ) call start_timing( id, 'ffsl_3d_transport_alg' )
+    if ( lprof_algorithm ) call start_timing( id, 'ffsl_3d_transport_alg' )
 
     ! Get pre-computed objects and set pointers --------------------------------
     mesh => field_n%get_mesh()
@@ -285,7 +285,7 @@ contains
       call log_event('FFSL_3D: equation not implemented', LOG_LEVEL_ERROR)
     end select
 
-    if ( LPROF ) call stop_timing( id, 'ffsl_3d_transport_alg' )
+    if ( lprof_algorithm ) call stop_timing( id, 'ffsl_3d_transport_alg' )
 
   end subroutine ffsl_3d_splitting_alg
 

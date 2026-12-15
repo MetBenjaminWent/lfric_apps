@@ -11,7 +11,7 @@ module atl_physics_alg_mod
   use field_mod,                           only: field_type
   use derived_config_mod,                  only: bundle_size
   use field_indices_mod,                   only: igh_u
-  use timing_mod,                          only: start_timing, stop_timing, tik, LPROF
+  use timing_mod,                          only: start_timing, stop_timing, tik, lprof_algorithm
   use mesh_mod,                            only: mesh_type
   use fs_continuity_mod,                   only: W2
   use sci_geometric_constants_mod,         only: get_da_at_w2
@@ -80,7 +80,7 @@ subroutine atl_physics_alg(modeldb,    &
 
   integer(kind=tik) :: id
 
-  if (LPROF) call start_timing(id, 'atl_physics_alg')
+  if ( lprof_algorithm ) call start_timing(id, 'atl_physics_alg')
 
   mm_vel => get_mass_matrix_fe(modeldb%config, mesh, W2)
 
@@ -141,7 +141,7 @@ subroutine atl_physics_alg(modeldb,    &
   call invoke( inc_X_plus_bY( rhs_np1(igh_u), -1.0_r_def, rhsu_np1 ), &
                inc_X_plus_Y( rhs_n(igh_u), rhsu_np1 ) )
 
-  if (LPROF) call stop_timing(id, 'atl_physics_alg')
+  if ( lprof_algorithm ) call stop_timing(id, 'atl_physics_alg')
 
 end subroutine atl_physics_alg
 

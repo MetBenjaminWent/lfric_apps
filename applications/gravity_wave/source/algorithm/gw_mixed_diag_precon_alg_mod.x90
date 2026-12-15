@@ -26,7 +26,7 @@ module gw_mixed_diag_precon_alg_mod
   use sci_preconditioner_mod,         only: abstract_preconditioner_type
   use sci_r_solver_field_vector_mod,  only: r_solver_field_vector_type
   use timing_mod,                     only: start_timing, stop_timing, &
-                                            tik, LPROF
+                                            tik, lprof_algorithm
   use vector_mod,                     only: abstract_vector_type
 
 
@@ -181,7 +181,7 @@ contains
                                           y_vec_b => null()
     integer(tik) :: id
 
-    if ( LPROF ) call start_timing( id, 'gw_mixed_diag_precon_alg' )
+    if ( lprof_algorithm ) call start_timing( id, 'gw_mixed_diag_precon_alg' )
 
     select type(x)
     type is(r_solver_field_vector_type)
@@ -218,7 +218,7 @@ contains
 
     nullify( x_vec_u, x_vec_p, x_vec_b, y_vec_u, y_vec_p, y_vec_b )
 
-    if ( LPROF ) call stop_timing( id, 'gw_mixed_diag_precon_alg' )
+    if ( lprof_algorithm ) call stop_timing( id, 'gw_mixed_diag_precon_alg' )
 
   end subroutine apply_gw_mixed_diag_preconditioner
 

@@ -45,7 +45,7 @@ module rhs_alg_mod
   use derived_config_mod,                  only: bundle_size
   use field_indices_mod,                   only: igh_u, igh_t, igh_d, igh_p
   use timing_mod,                          only: start_timing, stop_timing, &
-                                                 tik, LPROF
+                                                 tik, lprof_algorithm
   use rhs_project_eos_kernel_mod,          only: rhs_project_eos_kernel_type
   use rhs_sample_eos_kernel_mod,           only: rhs_sample_eos_kernel_type
   use moist_dyn_mod,                       only: num_moist_factors, gas_law
@@ -178,7 +178,7 @@ contains
     integer(kind=i_def), parameter :: req_stencil_depth = 1
     integer(kind=i_def), parameter :: req_halo_depth = req_stencil_depth + 1
 
-    if ( LPROF ) call start_timing( id, 'dynamics.rhs_alg' )
+    if ( lprof_algorithm ) call start_timing( id, 'dynamics.rhs_alg' )
 
     mesh => base_state(igh_u)%get_mesh()
 
@@ -249,7 +249,7 @@ contains
              geopotential, u, theta, rho, exner, &
              u_base, theta_base, rho_base )
 
-    if ( LPROF ) call stop_timing( id, 'dynamics.rhs_alg' )
+    if ( lprof_algorithm ) call stop_timing( id, 'dynamics.rhs_alg' )
 
   end subroutine rhs_default_alg
 
@@ -310,7 +310,7 @@ contains
     integer(kind=i_def), parameter :: req_stencil_depth = 1
     integer(kind=i_def), parameter :: req_halo_depth = req_stencil_depth + 1
 
-    if ( LPROF ) call start_timing( id, 'dynamics.rhs_alg' )
+    if ( lprof_algorithm ) call start_timing( id, 'dynamics.rhs_alg' )
 
     mesh => base_state(igh_u)%get_mesh()
 
@@ -445,7 +445,7 @@ contains
              geopotential, u, theta, rho, exner, &
              mesh, reference_element )
 
-    if ( LPROF ) call stop_timing( id, 'dynamics.rhs_alg' )
+    if ( lprof_algorithm ) call stop_timing( id, 'dynamics.rhs_alg' )
 
   end subroutine rhs_general_alg
 

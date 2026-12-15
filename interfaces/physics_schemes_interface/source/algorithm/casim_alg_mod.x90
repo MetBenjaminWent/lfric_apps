@@ -67,7 +67,7 @@ contains
     use microphysics_config_mod, only: turb_gen_mixph
     use um_sizes_init_mod,       only: um_sizes_init
 
-    use timing_mod,                only: start_timing, stop_timing, tik, LPROF
+    use timing_mod,                only: start_timing, stop_timing, tik, lprof_algorithm, lprof_diagnostics
     use log_mod,                   only: log_event, LOG_LEVEL_INFO
 
     implicit none
@@ -159,7 +159,7 @@ contains
     integer(kind=i_def) :: mesh_id, ncells
     integer(tik)        :: id_alg, id_diags
 
-    if ( LPROF ) call start_timing( id_alg, 'microphysics.casim' )
+    if ( lprof_algorithm ) call start_timing( id_alg, 'microphysics.casim' )
 
     call log_event( 'slow_physics: Running Microphysics', LOG_LEVEL_INFO )
 
@@ -290,12 +290,12 @@ contains
     call microphysics_fields%get_field('dmv_mphys', dmv_mphys)
     call invoke(setval_X(dmv_mphys, dmr_mphys(imr_v)))
 
-    if ( LPROF ) call stop_timing( id_alg, 'microphysics.casim' )
+    if ( lprof_algorithm ) call stop_timing( id_alg, 'microphysics.casim' )
 
     ! Output microphysics diagnostics
     if (write_diag .and. use_xios_io) then
 
-      if ( LPROF ) call start_timing( id_diags, 'diags.microphysics' )
+      if ( lprof_diagnostics ) call start_timing( id_diags, 'diags.microphysics' )
         call output_diags_for_casim(ls_rain, ls_snow, ls_graup,               &
                                     lsca_2d, refl_tot, refl_1km,              &
                                     ls_rain_3d, ls_snow_3d, ls_graup_3d,      &
@@ -306,7 +306,7 @@ contains
                                     dmr_mphys(imr_g), dmr_mphys(imr_s),       &
                                     superc_liq, superc_rain )
 
-      if ( LPROF ) call stop_timing( id_diags, 'diags.microphysics' )
+      if ( lprof_diagnostics ) call stop_timing( id_diags, 'diags.microphysics' )
     end if
 
   end subroutine casim_alg

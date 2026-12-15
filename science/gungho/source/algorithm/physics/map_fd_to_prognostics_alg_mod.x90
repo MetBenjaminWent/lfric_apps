@@ -252,7 +252,7 @@ contains
     use sci_w3_to_w2_correction_kernel_mod, &
                                          only: w3_to_w2_correction_kernel_type
     use timing_mod,                      only: start_timing, stop_timing, &
-                                               tik, LPROF
+                                               tik, lprof_algorithm
 
     implicit none
 
@@ -279,7 +279,7 @@ contains
     type( mesh_type ), pointer :: mesh
     integer(tik)               :: id
 
-    if ( LPROF ) call start_timing( id, 'mappings.set_wind' )
+    if ( lprof_algorithm ) call start_timing( id, 'mappings.set_wind' )
 
     mesh => u%get_mesh()
 
@@ -358,7 +358,7 @@ contains
       call mass_matrix_solver_alg(config, u, r_u)
     end if
 
-    if ( LPROF ) call stop_timing( id, 'mappings.set_wind' )
+    if ( lprof_algorithm ) call stop_timing( id, 'mappings.set_wind' )
 
   end subroutine set_wind
 

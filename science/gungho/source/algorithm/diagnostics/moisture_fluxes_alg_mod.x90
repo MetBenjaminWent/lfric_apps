@@ -19,7 +19,7 @@ module moisture_fluxes_alg_mod
   use log_mod,                  only: log_event,         &
                                       log_scratch_space, &
                                       LOG_LEVEL_INFO
-  use timing_mod,               only: start_timing, stop_timing, tik, LPROF
+  use timing_mod,               only: start_timing, stop_timing, tik, lprof_diagnostics
   use sci_multi_extract_kernel_mod, &
                                 only: multi_extract_kernel_type
 
@@ -77,7 +77,7 @@ contains
     integer(kind=i_def)                       :: mesh
     integer(tik)                              :: id
 
-    if ( LPROF ) call start_timing( id, 'diags.moisture_fluxes' )
+    if ( lprof_diagnostics ) call start_timing( id, 'diags.moisture_fluxes' )
 
     mesh = area%get_mesh_id()
     call microphysics_fields%get_field('ls_rain', ls_rain)
@@ -155,7 +155,7 @@ contains
     nullify( fs_2d )
     nullify( ls_rain, ls_snow, conv_rain, conv_snow, moist_flux_bl )
 
-    if ( LPROF ) call stop_timing( id, 'diags.moisture_fluxes' )
+    if ( lprof_diagnostics ) call stop_timing( id, 'diags.moisture_fluxes' )
 
   end subroutine moisture_fluxes_alg
 

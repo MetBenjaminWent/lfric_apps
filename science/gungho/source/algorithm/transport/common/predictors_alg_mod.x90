@@ -24,7 +24,7 @@ module predictors_alg_mod
   use model_clock_mod,            only: model_clock_type
   use operator_mod,               only: operator_type
   use timing_mod,                 only: start_timing, stop_timing, &
-                                        tik, LPROF
+                                        tik, lprof_algorithm
 
   ! Configurations
   use derived_config_mod,         only: bundle_size
@@ -92,7 +92,7 @@ contains
     ! Divergence operator
     type(operator_type), pointer :: im3_div => null()
 
-    if ( LPROF ) call start_timing( id, "dynamics.transport_predictors")
+    if ( lprof_algorithm ) call start_timing( id, "dynamics.transport_predictors")
 
     ! Predictor of the wind field (u-beta*dt*rhs)
     if ( .not. si_momentum_equation ) then
@@ -145,7 +145,7 @@ contains
       nullify( im3_div )
     end if
 
-    if ( LPROF ) call stop_timing( id, "dynamics.transport_predictors")
+    if ( lprof_algorithm ) call stop_timing( id, "dynamics.transport_predictors")
 
   end subroutine predictors_alg
 

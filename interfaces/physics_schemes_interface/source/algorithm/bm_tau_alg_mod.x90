@@ -12,7 +12,7 @@ module bm_tau_alg_mod
   use field_collection_mod,          only: field_collection_type
   use mr_indices_mod,                only: nummr, imr_v, imr_cl, imr_ci, imr_s
   use timing_mod,                    only: start_timing, stop_timing, &
-                                           tik, LPROF
+                                           tik, lprof_algorithm
   use mesh_mod,                      only: mesh_type
   use um_sizes_init_mod,             only: um_sizes_init
 
@@ -72,7 +72,7 @@ contains
     integer( kind=i_def )       :: ncells
     integer ( tik )             :: id
 
-    if ( LPROF ) call start_timing( id, 'cloud.bm_tau' )
+    if ( lprof_algorithm ) call start_timing( id, 'cloud.bm_tau' )
 
     call cloud_fields%get_field('frozen_fraction', cf_fro)
     call cloud_fields%get_field('tau_dec_bm', tau_dec_bm)
@@ -103,7 +103,7 @@ contains
 
     call um_sizes_init(1_i_def)
 
-    if ( LPROF ) call stop_timing( id, 'cloud.bm_tau' )
+    if ( lprof_algorithm ) call stop_timing( id, 'cloud.bm_tau' )
 
   end subroutine bm_tau_alg
 

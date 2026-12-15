@@ -34,7 +34,7 @@ module si_operators_alg_mod
                                        preconditioner_tridiagonal,  &
                                        preconditioner_multigrid,    &
                                        normalise
-  use timing_mod,                only: start_timing, stop_timing, tik, LPROF
+  use timing_mod,                only: start_timing, stop_timing, tik, lprof_algorithm
   use formulation_config_mod,    only: l_multigrid,          &
                                        eos_method,           &
                                        eos_method_sampled,   &
@@ -612,7 +612,7 @@ contains
     integer(kind=i_def), parameter :: req_halo_depth = req_stencil_depth + 1
     integer(tik)                   :: id
 
-    if ( LPROF ) call start_timing( id, 'dynamics.compute_si_operators_common' )
+    if ( lprof_algorithm ) call start_timing( id, 'dynamics.compute_si_operators_common' )
     call log_event( "Gungho: computing si_operators_common", LOG_LEVEL_DEBUG )
 
     mesh  => exner_ref%get_mesh()
@@ -840,7 +840,7 @@ contains
 
     nullify( chi, panel_id, m3_inv, div, w2_rmultiplicity, &
              mesh, reference_element, u_normalisation )
-    if ( LPROF ) call stop_timing( id, 'dynamics.compute_si_operators_common' )
+    if ( lprof_algorithm ) call stop_timing( id, 'dynamics.compute_si_operators_common' )
 
   end subroutine compute_si_operators_common
 
@@ -903,7 +903,7 @@ contains
     integer(kind=i_def), parameter :: req_stencil_depth = 1
     integer(tik)                   :: id
 
-    if ( LPROF ) call start_timing( id, 'dynamics.compute_helmholtz_operators' )
+    if ( lprof_algorithm ) call start_timing( id, 'dynamics.compute_helmholtz_operators' )
     call log_event( "Gungho: computing helmholtz_operators", LOG_LEVEL_DEBUG )
 
     if ( .not. allocated(m3_rho_star) ) then
@@ -1080,7 +1080,7 @@ contains
     end do ! end of multigrid levels loop
 
     nullify( mesh, m2, u_normalisation, t_normalisation, w2_mask )
-    if ( LPROF ) call stop_timing( id, 'dynamics.compute_helmholtz_operators' )
+    if ( lprof_algorithm ) call stop_timing( id, 'dynamics.compute_helmholtz_operators' )
 
   end subroutine compute_helmholtz_operators
 

@@ -21,7 +21,7 @@ module tl_ffsl_vert_alg_mod
   use mesh_mod,                           only: mesh_type
   use r_tran_field_mod,                   only: r_tran_field_type
   use timing_mod,                         only: start_timing, stop_timing,     &
-                                                tik, LPROF
+                                                tik, lprof_algorithm
 
   ! Transport control
   use transport_constants_mod,            only: get_detj_at_w3_r_tran,         &
@@ -145,7 +145,7 @@ contains
 
     type(config_type), pointer :: config
 
-    if ( LPROF ) call start_timing( id, routine_name )
+    if ( lprof_algorithm ) call start_timing( id, routine_name )
 
     config => transport_controller%get_config()
 
@@ -236,7 +236,7 @@ contains
 
     end if
 
-    if ( LPROF ) call stop_timing( id, routine_name )
+    if ( lprof_algorithm ) call stop_timing( id, routine_name )
 
   end subroutine tl_ffsl_vert_transport_alg
 

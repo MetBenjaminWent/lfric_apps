@@ -28,7 +28,7 @@ module mass_conservation_alg_mod
   use mesh_mod,                        only: mesh_type
   use mr_indices_mod,                  only: nummr
   use timing_mod,                      only: start_timing, stop_timing, &
-                                             tik, LPROF
+                                             tik, lprof_algorithm
 
   implicit none
 
@@ -68,7 +68,7 @@ contains
     integer(tik)     :: id
 
 
-    if ( LPROF ) call start_timing( id, 'mass_conservation' )
+    if ( lprof_algorithm ) call start_timing( id, 'mass_conservation' )
 
     mesh => rho_d%get_mesh()
 
@@ -130,7 +130,7 @@ contains
       nullify( coarse_mesh, w3_sh_fs, shifted_mesh )
     end if
 
-    if ( LPROF ) call stop_timing( id, 'mass_conservation' )
+    if ( lprof_algorithm ) call stop_timing( id, 'mass_conservation' )
 
   end subroutine mass_conservation
 

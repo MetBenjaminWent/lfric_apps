@@ -33,7 +33,7 @@ module swe_timestep_alg_mod
                                             time_scheme,     &
                                             time_scheme_semi_implicit
   use timing_mod,                     only: start_timing, stop_timing, &
-                                            tik, LPROF
+                                            tik, lprof_algorithm
   use timestepping_config_mod,        only: alpha,            &
                                             outer_iterations, &
                                             inner_iterations_si
@@ -443,7 +443,7 @@ contains
     type(field_type) :: wind_prev
     integer(tik)     :: id_sw_alg
 
-    if ( LPROF ) call start_timing( id_sw_alg, 'shallow_water_alg_si' )
+    if ( lprof_algorithm ) call start_timing( id_sw_alg, 'shallow_water_alg_si' )
     !--- Do a single timestep --------------------------------------------------
 
     ! set up state variable
@@ -598,7 +598,7 @@ contains
     end if
     call state%export_field(q, isw_q)
 
-    if ( LPROF ) call stop_timing( id_sw_alg, 'shallow_water_alg_si' )
+    if ( lprof_algorithm ) call stop_timing( id_sw_alg, 'shallow_water_alg_si' )
 
   end subroutine swe_timestep_alg_si
 
@@ -766,7 +766,7 @@ contains
     type( field_type ) :: wind_fe2, geopot_fe2, buoyancy_fe2, q_fe2
     integer(tik)       :: id_swe_ssprk3
 
-    if ( LPROF ) call start_timing( id_swe_ssprk3, 'swe_timestep_alg_ssprk3' )
+    if ( lprof_algorithm ) call start_timing( id_swe_ssprk3, 'swe_timestep_alg_ssprk3' )
     !--- Do a single timestep --------------------------------------------------
 
     ! Initialise variables
@@ -856,7 +856,7 @@ contains
                  aX_plus_bY( buoyancy, onethird, buoyancy_n, twothird, buoyancy_fe2 ) )
     call swe_init_vorticity_alg(config, wind, geopot, q)
 
-    if ( LPROF ) call stop_timing( id_swe_ssprk3, 'swe_timestep_alg_ssprk3' )
+    if ( lprof_algorithm ) call stop_timing( id_swe_ssprk3, 'swe_timestep_alg_ssprk3' )
 
   end subroutine swe_timestep_alg_ssprk3
 
@@ -924,7 +924,7 @@ contains
   real(kind=r_def), parameter :: three_eighths = 3.0_r_def/8.0_r_def
   integer(kind=tik)           :: id_swe_rk4
 
-  if ( LPROF ) call start_timing( id_swe_rk4, 'swe_timestep_alg_rk4' )
+  if ( lprof_algorithm ) call start_timing( id_swe_rk4, 'swe_timestep_alg_rk4' )
   !--- Do a single timestep --------------------------------------------------
 
   ! Initialise all the variables
@@ -1071,7 +1071,7 @@ contains
                inc_X_plus_bY( buoyancy, one_sixth, buoyancy_fe3 ) )
   call swe_init_vorticity_alg(config, wind, geopot, q)
 
-  if ( LPROF ) call stop_timing( id_swe_rk4, 'swe_timestep_alg_rk4' )
+  if ( lprof_algorithm ) call stop_timing( id_swe_rk4, 'swe_timestep_alg_rk4' )
 
   end subroutine swe_timestep_alg_rk4
 

@@ -34,7 +34,7 @@ module dycore_constants_mod
   use operator_mod,                       only: operator_type
   use quadrature_xyoz_mod,                only: quadrature_xyoz_type
   use timing_mod,                         only: start_timing, stop_timing, &
-                                                tik, LPROF
+                                                tik, lprof_algorithm
   ! Configuration
   use finite_element_config_mod,          only: element_order_h, &
                                                 element_order_v
@@ -142,7 +142,7 @@ contains
       panel_id => get_panel_id(mesh)
       qr => get_qr_fe(config)
 
-      if ( LPROF ) call start_timing( id, 'runtime_constants.dycore' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.dycore' )
 
       call coriolis_inventory%add_operator(coriolis, w2_fs, w2_fs, mesh)
 
@@ -150,7 +150,7 @@ contains
                                                        chi, panel_id,          &
                                                        scaled_omega,           &
                                                        f_lat, qr) )
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.dycore' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.dycore' )
     end if
 
     ! Return constant
@@ -199,7 +199,7 @@ contains
       panel_id => get_panel_id(mesh)
       qr => get_qr_fe(config)
 
-      if ( LPROF ) call start_timing( id, 'runtime_constants.dycore' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.dycore' )
 
       call vert_coriolis_inventory%add_operator(vert_coriolis, wt_fs, w2_fs, mesh)
 
@@ -207,7 +207,7 @@ contains
                                                             chi, panel_id,     &
                                                             scaled_omega,      &
                                                             f_lat, qr) )
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.dycore' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.dycore' )
     end if
 
     ! Return constant
@@ -249,7 +249,7 @@ contains
                                                 element_order_v, W3)
       height_w3 => get_height_fe(config, mesh, W3)
 
-      if ( LPROF ) call start_timing( id, 'runtime_constants.dycore' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.dycore' )
 
       call geopotential_inventory%add_field(geopotential, w3_fs, mesh)
 
@@ -263,7 +263,7 @@ contains
         call log_event( "Geopotential computation needs modifying "// &
                         "for standard W3 mapping", LOG_LEVEL_ERROR )
       end if
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.dycore' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.dycore' )
     end if
 
     ! Return constant
@@ -493,7 +493,7 @@ contains
           panel_id => get_panel_id(mesh)
           qr => get_qr_fe(config)
 
-          if ( LPROF ) call start_timing( id, 'runtime_constants.dycore' )
+          if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.dycore' )
           call invoke( name = "compute_damping_layer_mass_matrix",             &
                        compute_dl_matrix_kernel_type(mm_w2_dl, chi, panel_id,  &
                                                      dl_base, dl_str,          &
@@ -503,7 +503,7 @@ contains
                                                      element_order_v,          &
                                                      dt_to_use,                &
                                                      qr) )
-          if ( LPROF ) call stop_timing( id, 'runtime_constants.dycore' )
+          if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.dycore' )
         else
           ! No damping layer, just copy the W2 mass matrix on this level
           mm_w2 => get_mass_matrix_fe(config, mesh, W2)
@@ -521,7 +521,7 @@ contains
           call dl_lagged_inventory%get_operator(mesh, mm_w2_dl_lagged)
         else
           ! We are going to need to create this matrix
-          if ( LPROF ) call start_timing( id, 'runtime_constants.dycore' )
+          if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.dycore' )
 
           if (w2_op_name == w2_lagged_damping_layer_matrix) then
             ! This is our target matrix, so store it
@@ -545,7 +545,7 @@ contains
             ! No lagged orography, just copy the W2 mass matrix on this level
             call invoke( operator_setval_x_kernel_type(mm_w2_dl_lagged, mm_w2_dl) )
           end if
-          if ( LPROF ) call stop_timing( id, 'runtime_constants.dycore' )
+          if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.dycore' )
         end if
       end if
 
@@ -553,7 +553,7 @@ contains
       ! S.I. MATRIX
       ! ====================================================================== !
       if (w2_op_name == w2_si_matrix) then
-        if ( LPROF ) call start_timing( id, 'runtime_constants.dycore' )
+        if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.dycore' )
         call si_inventory%add_operator(mm_w2_si, fs, fs, mesh)
 
         if ( rotating ) then
@@ -580,7 +580,7 @@ contains
         call invoke( name = "set_w2_si_mass_matrix_with_damping_layer",        &
                      operator_x_plus_ay_kernel_type(mm_w2_si, mm_w2_dl_lagged, &
                                                     const, coriolis) )
-        if ( LPROF ) call stop_timing( id, 'runtime_constants.dycore' )
+        if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.dycore' )
       end if
     end if
 

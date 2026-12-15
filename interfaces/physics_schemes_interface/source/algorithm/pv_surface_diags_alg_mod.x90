@@ -23,7 +23,7 @@ module pv_surface_diags_alg_mod
   use level_interp_mdi_kernel_mod, only: interp_order_linear, &
                                          interp_order_cubic
   use lfric_xios_diag_mod,        only: get_axis_dimension, get_axis_values
-  use timing_mod,                 only: start_timing, stop_timing, tik, LPROF
+  use timing_mod,                 only: start_timing, stop_timing, tik, lprof_diagnostics
 
   implicit none
 
@@ -76,7 +76,7 @@ contains
     if (.not. (pv_on_theta_levs_flag .or. theta_on_pv2_flag)) return
     if (.not. use_xios_io) return
 
-    if ( LPROF ) call start_timing( id, 'diags.pv_surfaces' )
+    if ( lprof_diagnostics ) call start_timing( id, 'diags.pv_surfaces' )
 
     ! Potential vorticity on theta surfaces. Theta increases with height
     ! through most of the atmosphere, so the coordinate is monotonic and cubic
@@ -116,7 +116,7 @@ contains
 
     end if
 
-    if ( LPROF ) call stop_timing( id, 'diags.pv_surfaces' )
+    if ( lprof_diagnostics ) call stop_timing( id, 'diags.pv_surfaces' )
 
   end subroutine pv_surface_diags_alg
 

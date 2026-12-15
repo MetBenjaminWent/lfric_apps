@@ -14,7 +14,7 @@ module blpert_main_alg_mod
   use field_collection_mod, only: field_collection_type
   use field_mod,            only: field_type, field_proxy_type
   use integer_field_mod,    only: integer_field_type
-  use timing_mod,           only: start_timing, stop_timing, tik, LPROF
+  use timing_mod,           only: start_timing, stop_timing, tik, LPROF, lprof_diagnostics
 
   implicit none
 
@@ -318,10 +318,10 @@ contains
     ! Write fields to diagnostics if requested
     !----------------------------------------------------------------!
     if (write_diag .and. use_xios_io) then
-      if ( LPROF ) call start_timing( id_diag, 'diags.blpert' )
+      if ( lprof_diagnostics ) call start_timing( id_diag, 'diags.blpert' )
       call dtheta_base%write_field('stochastic__dtheta_base_blpert')
       call dmv_base%write_field('stochastic__dmv_base_blpert')
-      if ( LPROF ) call stop_timing( id_diag, 'diags.blpert' )
+      if ( lprof_diagnostics ) call stop_timing( id_diag, 'diags.blpert' )
 
     end if
 

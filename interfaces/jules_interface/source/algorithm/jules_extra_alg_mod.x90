@@ -18,7 +18,7 @@ module jules_extra_alg_mod
   use mesh_mod,                      only: mesh_type
 
   use timing_mod,         only: start_timing, stop_timing, &
-                                tik, LPROF
+                                tik, lprof_algorithm
   use surface_config_mod, only: lake_water_conservation
 
   ! xios output
@@ -159,7 +159,7 @@ contains
     integer( kind=i_def ) :: ncells
     integer( tik )        :: id
 
-    if ( LPROF ) call start_timing( id, 'jules.extra' )
+    if ( lprof_algorithm ) call start_timing( id, 'jules.extra' )
 
     ! Unpack precipitation fields
     call microphysics_fields%get_field('ls_rain', ls_rain)
@@ -280,7 +280,7 @@ contains
 
     call um_sizes_init(1_i_def)
 
-    if ( LPROF ) call stop_timing( id, 'jules.extra' )
+    if ( lprof_algorithm ) call stop_timing( id, 'jules.extra' )
 
     if (use_xios_io .and. write_diag) then
 

@@ -81,7 +81,7 @@ contains
     use adj_wind_precomputations_alg_mod, only: adj_wind_precomputations_initialiser
     use atl_transport_controller_mod,     only: atl_transport_controller_initialiser
     use timing_mod,                       only: start_timing, stop_timing, &
-                                                tik, LPROF
+                                                tik, lprof_algorithm
 
     implicit none
 
@@ -122,7 +122,7 @@ contains
     type(r_tran_field_type),           pointer :: ref_field_rtran
     integer(tik)                               :: id
 
-    if ( LPROF ) call start_timing( id, 'atl_transport_control' )
+    if ( lprof_algorithm ) call start_timing( id, 'atl_transport_control' )
 
     ! ========================================================================= !
     ! Pre-transport initialisation tasks
@@ -283,7 +283,7 @@ contains
 
     call tl_transport_controller%finalise()
 
-    if ( LPROF ) call stop_timing( id, 'atl_transport_control' )
+    if ( lprof_algorithm ) call stop_timing( id, 'atl_transport_control' )
 
   end subroutine atl_transport_control_alg
 

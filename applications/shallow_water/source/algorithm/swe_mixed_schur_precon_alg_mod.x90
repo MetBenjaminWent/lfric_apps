@@ -91,7 +91,7 @@ module swe_mixed_schur_precon_alg_mod
                                                 thermal_swe
   use timestepping_config_mod,            only: dt
   use timing_mod,                         only: start_timing, stop_timing, &
-                                                tik, LPROF
+                                                tik, lprof_algorithm
   use vector_mod,                         only: abstract_vector_type
   use sci_field_minmax_alg_mod,           only: log_field_minmax
 
@@ -278,7 +278,7 @@ contains
                                  y_vec_b => null()
     integer(tik) :: id
 
-    if ( LPROF ) call start_timing( id, 'swe_mixed_schur_preconditioner_alg' )
+    if ( lprof_algorithm ) call start_timing( id, 'swe_mixed_schur_preconditioner_alg' )
 
     select type(x)
     type is(field_vector_type)
@@ -325,7 +325,7 @@ contains
 
     nullify( y_vec_u, y_vec_g, y_vec_b )
 
-    if ( LPROF ) call stop_timing( id, 'swe_mixed_schur_preconditioner_alg' )
+    if ( lprof_algorithm ) call stop_timing( id, 'swe_mixed_schur_preconditioner_alg' )
 
   end subroutine apply_swe_mixed_schur_preconditioner
 

@@ -41,7 +41,7 @@ module tl_rhs_alg_mod
   use derived_config_mod,                  only: bundle_size
   use field_indices_mod,                   only: igh_u, igh_t, igh_d, igh_p
   use timing_mod,                          only: start_timing, stop_timing, &
-                                                 tik, LPROF
+                                                 tik, lprof_algorithm
   use tl_rhs_project_eos_kernel_mod,       only: tl_rhs_project_eos_kernel_type
   use tl_rhs_sample_eos_kernel_mod,        only: tl_rhs_sample_eos_kernel_type
   use moist_dyn_mod,                       only: num_moist_factors, gas_law
@@ -145,7 +145,7 @@ subroutine tl_rhs_alg( config, rhs, alpha_dt, base_state, state,       &
     integer(kind=i_def), parameter :: exner_stencil_depth = 1
     integer(tik)                   :: id
 
-    if ( LPROF ) call start_timing( id, 'tl_dynamics.rhs_alg' )
+    if ( lprof_algorithm ) call start_timing( id, 'tl_dynamics.rhs_alg' )
 
     mesh => base_state(igh_u)%get_mesh()
 
@@ -302,7 +302,7 @@ subroutine tl_rhs_alg( config, rhs, alpha_dt, base_state, state,       &
              mesh, reference_element )
 
 
-    if ( LPROF ) call stop_timing( id, 'tl_dynamics.rhs_alg' )
+    if ( lprof_algorithm ) call stop_timing( id, 'tl_dynamics.rhs_alg' )
 
   end subroutine tl_rhs_alg
 

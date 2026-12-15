@@ -32,7 +32,7 @@ module solver_constants_mod
   use quadrature_xyoz_mod,                only: quadrature_xyoz_type
   use r_solver_field_mod,                 only: r_solver_field_type
   use timing_mod,                         only: start_timing, stop_timing, &
-                                                tik, LPROF
+                                                tik, lprof_algorithm
 
   ! Configuration
   use finite_element_config_mod,          only: element_order_h, &
@@ -142,7 +142,7 @@ contains
       panel_id => get_panel_id(mesh)
 
       ! Create the object as it doesn't exist yet
-      if ( LPROF ) call start_timing( id, 'runtime_constants.solver' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.solver' )
 
       w3_fs => function_space_collection%get_fs(mesh, order_h, order_v, W3)
       call detj_at_w3_r_solver_inventory%add_field(detj_r_solver, w3_fs, mesh)
@@ -151,7 +151,7 @@ contains
       call invoke( calc_detj_at_w3_kernel_type(detj_r_solver, chi, panel_id,     &
                                                geometry, topology, coord_system, &
                                                scaled_radius, halo_depth) )
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.solver' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.solver' )
     end if
 
     ! Get existing constant
@@ -211,7 +211,7 @@ contains
       ! Create constant if it doesn't already exist
       mm_r_def => get_mass_matrix_fe(config, mesh, space)
 
-      if ( LPROF ) call start_timing( id, 'runtime_constants.solver' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.solver' )
 
       fs => function_space_collection%get_fs(mesh, element_order_h, &
                                              element_order_v, space)
@@ -219,7 +219,7 @@ contains
 
       call invoke( operator_setval_x_kernel_type(mm_r_solver, mm_r_def) )
 
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.solver' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.solver' )
     end if
 
     ! Return existing constant
@@ -272,7 +272,7 @@ contains
       ! Create constant if it doesn't already exist
       mm_inv_r_def => get_inverse_mass_matrix_fe(config, mesh, space)
 
-      if ( LPROF ) call start_timing( id, 'runtime_constants.solver' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.solver' )
 
       fs => function_space_collection%get_fs(mesh, element_order_h, &
                                              element_order_v, space)
@@ -280,7 +280,7 @@ contains
 
       call invoke( operator_setval_x_kernel_type(mm_inv_r_solver, mm_inv_r_def) )
 
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.solver' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.solver' )
     end if
 
     ! Return existing constant
@@ -361,7 +361,7 @@ contains
       ! Create constant if it doesn't already exist
       mm_r_def => get_w2_mass_matrix(config, mesh, w2_op_name, stepper_name)
 
-      if ( LPROF ) call start_timing( id, 'runtime_constants.solver' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.solver' )
 
       fs => function_space_collection%get_fs(mesh, element_order_h, &
                                              element_order_v, W2)
@@ -369,7 +369,7 @@ contains
 
       call invoke( operator_setval_x_kernel_type(mm_r_solver, mm_r_def) )
 
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.solver' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.solver' )
     end if
 
     ! Return existing constant
@@ -422,7 +422,7 @@ contains
       w3_fs => function_space_collection%get_fs( mesh, element_order_h, &
                                                  element_order_v, W3 )
 
-      if ( LPROF ) call start_timing( id, 'runtime_constants.solver' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.solver' )
         call div_r_solver%initialise( w3_fs, w2_fs )
         call im3_div_r_solver_inventory%add_operator(im3_div_r_solver, w3_fs, w2_fs, mesh)
         ! @TODO #416: may be able to optimise memory by calculating div
@@ -431,7 +431,7 @@ contains
                      operator_x_times_y_kernel_type(im3_div_r_solver,          &
                                                     mm_w3_inv_r_solver,        &
                                                     div_r_solver) )
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.solver' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.solver' )
     end if
 
     call im3_div_r_solver_inventory%get_operator(mesh, im3_div_r_solver)
@@ -488,7 +488,7 @@ contains
           fs => function_space_collection%get_fs(mesh, element_order_h, &
                                                  element_order_v, space)
 
-          if ( LPROF ) call start_timing( id, 'runtime_constants.fem' )
+          if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.fem' )
 
           call nodal_multiplicity%initialise( fs )
           call w2_normalisation_inventory%add_field(normalisation, fs, mesh)
@@ -501,7 +501,7 @@ contains
                                                     nodal_multiplicity),       &
                        inc_X_powint_n(normalisation, i_minus_one) )
 
-          if ( LPROF ) call stop_timing( id, 'runtime_constants.fem' )
+          if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.fem' )
         end if
 
       ! Return constant
@@ -560,7 +560,7 @@ contains
       ! Create constant if it doesn't already exist
       normalisation_r_def => get_normalisation(config, mesh, space)
 
-      if ( LPROF ) call start_timing( id, 'runtime_constants.solver' )
+      if ( lprof_algorithm ) call start_timing( id, 'runtime_constants.solver' )
 
       fs => function_space_collection%get_fs(mesh, element_order_h, &
                                              element_order_v, space)
@@ -568,7 +568,7 @@ contains
 
       call invoke( real_to_real_x(normalisation_r_solver, normalisation_r_def) )
 
-      if ( LPROF ) call stop_timing( id, 'runtime_constants.solver' )
+      if ( lprof_algorithm ) call stop_timing( id, 'runtime_constants.solver' )
     end if
 
     ! Return existing constant

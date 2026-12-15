@@ -11,7 +11,7 @@ module spectral_gwd_alg_mod
   use constants_mod,        only: i_def
   use field_mod,            only: field_type
   use field_collection_mod, only: field_collection_type
-  use timing_mod,           only: start_timing, stop_timing, tik, LPROF
+  use timing_mod,           only: start_timing, stop_timing, tik, lprof_algorithm
   use log_mod,              only: log_event, LOG_LEVEL_DEBUG
   use mesh_mod,             only: mesh_type
   use fs_continuity_mod,    only: W3, Wtheta
@@ -94,7 +94,7 @@ contains
     integer( kind=i_def ) :: ncells
     integer( tik )        :: id
 
-    if ( LPROF ) call start_timing( id, 'spectral_gwd' )
+    if ( lprof_algorithm ) call start_timing( id, 'spectral_gwd' )
 
     call log_event( 'slow_physics: Running spectral gravity wave drag', LOG_LEVEL_DEBUG )
 
@@ -152,7 +152,7 @@ contains
 
     call um_sizes_init(1_i_def)
 
-    if ( LPROF ) call stop_timing( id, 'spectral_gwd' )
+    if ( lprof_algorithm ) call stop_timing( id, 'spectral_gwd' )
 
     if (write_diag .and. use_xios_io) then
 

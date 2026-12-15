@@ -50,7 +50,7 @@ contains
 
     use pc2_homogeneous_kernel_mod, only: pc2_homogeneous_kernel_type
     use mr_indices_mod,             only: imr_v, imr_cl, imr_ci, nummr
-    use timing_mod,                 only: start_timing, stop_timing, tik, LPROF
+    use timing_mod,                 only: start_timing, stop_timing, tik, LPROF, lprof_diagnostics
 
     implicit none
 
@@ -127,13 +127,13 @@ contains
     if ( LPROF ) call stop_timing( id_alg, 'cloud.pc2_radiation' )
 
     if ( write_diag .and. use_xios_io ) then
-      if ( LPROF ) call start_timing( id_diags, 'diags.pc2_radiation' )
+      if ( lprof_diagnostics ) call start_timing( id_diags, 'diags.pc2_radiation' )
       call dtheta_pc2_inc%write_field('cloud__dtheta_pc2_rad')
       call dmv_pc2_inc%write_field('cloud__dmv_pc2_rad')
       call dmcl_pc2_inc%write_field('cloud__dmcl_pc2_rad')
       call dcfl_pc2_inc%write_field('cloud__dcfl_pc2_rad')
       call dbcf_pc2_inc%write_field('cloud__dbcf_pc2_rad')
-      if ( LPROF ) call stop_timing( id_diags, 'diags.pc2_radiation' )
+      if ( lprof_diagnostics ) call stop_timing( id_diags, 'diags.pc2_radiation' )
     end if
 
   end subroutine pc2_rad_response_alg

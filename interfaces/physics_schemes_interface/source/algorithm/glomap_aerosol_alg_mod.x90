@@ -19,7 +19,7 @@ module glomap_aerosol_alg_mod
                                              write_diag
   use mr_indices_mod,                  only: imr_ci, imr_v, nummr, imr_s
   use timing_mod,                      only: start_timing, stop_timing, &
-                                             tik, LPROF
+                                             tik, LPROF, lprof_diagnostics
   use radiation_config_mod,            only: n_radstep
   use aerosol_config_mod,              only: n_radaer_step,          &
                                              glomap_mode,            &
@@ -325,7 +325,7 @@ contains
     if ( LPROF ) call stop_timing( id_alg, 'aerosol.glomap_clim' )
 
     if ( write_diag .and. use_xios_io ) then
-      if ( LPROF ) call start_timing( id_diags, 'diags.glomap_clim' )
+      if ( lprof_diagnostics ) call start_timing( id_diags, 'diags.glomap_clim' )
 
       ! Diagnostic output
       call n_nuc_sol%write_field('aerosol__n_nuc_sol')
@@ -403,7 +403,7 @@ contains
                                           cor_ins_du )
       end if
 
-      if ( LPROF ) call stop_timing( id_diags, 'diags.glomap_clim' )
+      if ( lprof_diagnostics ) call stop_timing( id_diags, 'diags.glomap_clim' )
     end if
 
   end subroutine glomap_aerosol_alg

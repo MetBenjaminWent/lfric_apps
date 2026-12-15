@@ -43,7 +43,7 @@ module atl_rhs_alg_mod
   use derived_config_mod,                  only: bundle_size
   use field_indices_mod,                   only: igh_u, igh_t, igh_d, igh_p
   use timing_mod,                          only: start_timing, stop_timing, &
-                                                 tik, LPROF
+                                                 tik, lprof_algorithm
   use atl_rhs_project_eos_kernel_mod,      only: atl_rhs_project_eos_kernel_type
   use atl_rhs_sample_eos_kernel_mod,       only: atl_rhs_sample_eos_kernel_type
   use moist_dyn_mod,                       only: num_moist_factors, gas_law
@@ -134,7 +134,7 @@ subroutine atl_rhs_alg(config, rhs, alpha_dt, base_state, state,       &
     type(field_type) :: dummy_w3
     integer(tik)     :: id
 
-    if ( LPROF ) call start_timing( id, 'atl_dynamics.rhs_alg' )
+    if ( lprof_algorithm ) call start_timing( id, 'atl_dynamics.rhs_alg' )
 
     mesh => base_state(igh_u)%get_mesh()
 
@@ -303,7 +303,7 @@ subroutine atl_rhs_alg(config, rhs, alpha_dt, base_state, state,       &
                  setval_c( rhs(igh_t), 0.0_r_def ) )
     ! End of adjoint
 
-    if ( LPROF ) call stop_timing( id, 'atl_dynamics.rhs_alg' )
+    if ( lprof_algorithm ) call stop_timing( id, 'atl_dynamics.rhs_alg' )
 
   end subroutine atl_rhs_alg
 

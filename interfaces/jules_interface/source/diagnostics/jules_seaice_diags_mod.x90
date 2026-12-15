@@ -12,7 +12,7 @@ module jules_seaice_diags_mod
 
   use constants_mod,             only: r_def
   use field_mod,                 only: field_type
-  use timing_mod,                only: start_timing, stop_timing, tik, LPROF
+  use timing_mod,                only: start_timing, stop_timing, tik, lprof_diagnostics
   use sci_weighted_ave_kernel_mod, only: weighted_ave_kernel_type
   use driver_water_constants_mod,  only: latent_heat_h2o_fusion
   use jules_control_init_mod,      only: first_sea_tile, n_ssi_tile,    &
@@ -62,7 +62,7 @@ contains
     real(r_def)                    :: num_sice_tiles
     integer( tik )                 :: id
 
-    if ( LPROF ) call start_timing( id, 'diags.jules_seaice' )
+    if ( lprof_diagnostics ) call start_timing( id, 'diags.jules_seaice' )
 
     ! Prognostic fields
     call sea_ice_thickness%write_field('seaice__sea_ice_thickness')
@@ -126,7 +126,7 @@ contains
       call ice_mean_temperature%write_field()
     end if
 
-    if ( LPROF ) call stop_timing( id, 'diags.jules_seaice' )
+    if ( lprof_diagnostics ) call stop_timing( id, 'diags.jules_seaice' )
 
   end subroutine output_diags_for_jules_seaice
 end module jules_seaice_diags_mod

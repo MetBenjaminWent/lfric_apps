@@ -20,7 +20,7 @@ module tl_ffsl_control_alg_mod
   use mesh_mod,                          only: mesh_type
   use mesh_collection_mod,               only: mesh_collection
   use timing_mod,                        only: start_timing, stop_timing, &
-                                               tik, LPROF
+                                               tik, lprof_algorithm
 
   ! Algorithms
   use tl_end_of_transport_step_alg_mod,  only: tl_end_of_conservative_step_alg, &
@@ -113,7 +113,7 @@ module tl_ffsl_control_alg_mod
 
     type(config_type), pointer :: config
 
-    if ( LPROF ) call start_timing( id, 'tl_ffsl_control_alg' )
+    if ( lprof_algorithm ) call start_timing( id, 'tl_ffsl_control_alg' )
 
     ! ------------------------------------------------------------------------ !
     ! Extract transport objects and initialise temporary fields
@@ -273,7 +273,7 @@ module tl_ffsl_control_alg_mod
 
     end select
 
-    if ( LPROF ) call stop_timing( id, 'tl_ffsl_control_alg' )
+    if ( lprof_algorithm ) call stop_timing( id, 'tl_ffsl_control_alg' )
 
   end subroutine tl_ffsl_control_alg
 

@@ -42,7 +42,7 @@ contains
 
     use constants_mod,                only: i_def
     use timing_mod,                   only: start_timing, stop_timing, &
-                                            tik, LPROF
+                                            tik, LPROF, lprof_diagnostics
     use pc2_conv_coupling_kernel_mod, only: pc2_conv_coupling_kernel_type
     use casim_conv_inc_kernel_mod,    only: casim_conv_inc_kernel_type
 
@@ -137,7 +137,7 @@ contains
     if ( LPROF ) call stop_timing( id_alg, 'cloud.pc2_conv' )
 
     if ( write_diag .and. use_xios_io ) then
-      if ( LPROF ) call start_timing( id_diags, 'diags.pc2_conv' )
+      if ( lprof_diagnostics ) call start_timing( id_diags, 'diags.pc2_conv' )
       call dt_conv%write_field('cloud__dt_pc2_conv_coupling')
       call dmv_conv%write_field('cloud__dmv_pc2_conv_coupling')
       call dmcl_conv%write_field('cloud__dmcl_pc2_conv_coupling')
@@ -145,7 +145,7 @@ contains
       call dcfl_conv%write_field('cloud__dcfl_pc2_conv_coupling')
       call dcff_conv%write_field('cloud__dcff_pc2_conv_coupling')
       call dbcf_conv%write_field('cloud__dbcf_pc2_conv_coupling')
-      if ( LPROF ) call stop_timing( id_diags, 'diags.pc2_conv' )
+      if ( lprof_diagnostics ) call stop_timing( id_diags, 'diags.pc2_conv' )
     end if
 
   end subroutine pc2_conv_coupling_alg

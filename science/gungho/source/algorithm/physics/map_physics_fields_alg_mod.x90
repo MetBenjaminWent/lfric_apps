@@ -31,7 +31,7 @@ module map_physics_fields_alg_mod
   use print_field_stats_alg_mod,    only: print_field_stats_alg
   use sci_field_minmax_alg_mod,     only: log_field_minmax
 
-  use timing_mod,                   only: start_timing, stop_timing, tik, LPROF
+  use timing_mod,                   only: start_timing, stop_timing, tik, lprof_algorithm
 
   implicit none
 
@@ -88,7 +88,7 @@ contains
     real(kind=r_def)            :: l2
     integer(tik)                :: id
 
-    if ( LPROF ) call start_timing( id, 'mappings.map_physics_fields' )
+    if ( lprof_algorithm ) call start_timing( id, 'mappings.map_physics_fields' )
     mesh => u%get_mesh()
 
     call derived_fields%get_field('theta_in_w3', theta_in_w3)
@@ -161,7 +161,7 @@ contains
                                                  panel_id, 1) )
     end if
 
-    if ( LPROF ) call stop_timing( id, 'mappings.map_physics_fields' )
+    if ( lprof_algorithm ) call stop_timing( id, 'mappings.map_physics_fields' )
 
   end subroutine map_physics_fields_alg
 

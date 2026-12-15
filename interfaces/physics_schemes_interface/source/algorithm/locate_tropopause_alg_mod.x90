@@ -20,7 +20,7 @@ use mesh_mod,                      only: mesh_type
 use field_parent_mod,              only: write_interface
 use sci_geometric_constants_mod,   only: get_height_fv
 use locate_tropopause_kernel_mod,  only: locate_tropopause_kernel_type
-use timing_mod,                    only: start_timing, stop_timing, tik, LPROF
+use timing_mod,                    only: start_timing, stop_timing, tik, lprof_algorithm, lprof_diagnostics
 
 implicit none
 
@@ -54,7 +54,7 @@ subroutine locate_tropopause_alg(config, trop_level, theta, exner_in_wth, &
   procedure(write_interface), pointer :: write_diag_behaviour => null()
   integer(tik)                        :: id_alg, id_diags
 
-  if ( LPROF ) call start_timing( id_alg, 'locate_tropopause' )
+  if ( lprof_algorithm ) call start_timing( id_alg, 'locate_tropopause' )
 
   height_wth => get_height_fv(config, theta%get_mesh(), Wtheta)
   vector_space=>function_space_collection%get_fs(twod_mesh, 0, 0, W3)
@@ -62,14 +62,14 @@ subroutine locate_tropopause_alg(config, trop_level, theta, exner_in_wth, &
 
   call invoke( locate_tropopause_kernel_type( theta, exner_in_wth, &
                                               height_wth, trop_level ) )
-  if ( LPROF ) call stop_timing( id_alg, 'locate_tropopause' )
+  if ( lprof_algorithm ) call stop_timing( id_alg, 'locate_tropopause' )
 
   if (write_diag .and. trop_diag .and. use_xios_io) then
-    if ( LPROF ) call start_timing( id_diags, 'diags.locate_tropopause' )
+    if ( lprof_diagnostics ) call start_timing( id_diags, 'diags.locate_tropopause' )
     write_diag_behaviour => write_field_generic
     call trop_level%set_write_behaviour(write_diag_behaviour)
     call trop_level%write_field('processed__trop_level')
-    if ( LPROF ) call stop_timing( id_diags, 'diags.locate_tropopause' )
+    if ( lprof_diagnostics ) call stop_timing( id_diags, 'diags.locate_tropopause' )
   end if
 
 end subroutine locate_tropopause_alg

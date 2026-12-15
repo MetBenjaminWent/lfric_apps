@@ -32,7 +32,7 @@ module atlt_bl_inc_alg_mod
                                                   ls_md1_range,   &
                                                   ls_md2_range,   &
                                                   ls_md3_range
-  use timing_mod,                          only : start_timing, stop_timing, tik, LPROF
+  use timing_mod,                          only : start_timing, stop_timing, tik, lprof_algorithm
 
   implicit none
 
@@ -96,7 +96,7 @@ module atlt_bl_inc_alg_mod
 
     integer(kind=tik) :: id
 
-    if ( LPROF ) call start_timing( id, 'atlt_bl_inc_alg' )
+    if ( lprof_algorithm ) call start_timing( id, 'atlt_bl_inc_alg' )
 
     vector_space_wtheta_ptr => function_space_collection % get_fs( mesh, element_order_h, element_order_v, Wtheta )
     vector_space_w2_ptr => function_space_collection % get_fs( mesh, element_order_h, element_order_v, W2 )
@@ -180,7 +180,7 @@ module atlt_bl_inc_alg_mod
       call log_event(log_scratch_space, LOG_LEVEL_ERROR)
     end if
 
-    if ( LPROF ) call stop_timing( id, 'atlt_bl_inc_alg' )
+    if ( lprof_algorithm ) call stop_timing( id, 'atlt_bl_inc_alg' )
 
   end subroutine atlt_bl_inc_alg
 

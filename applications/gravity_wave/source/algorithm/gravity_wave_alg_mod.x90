@@ -66,7 +66,7 @@ module gravity_wave_alg_mod
   use field_indices_mod,              only: igw_u, igw_p, igw_b
 
   use timing_mod,                     only: start_timing, stop_timing, &
-                                            tik, LPROF
+                                            tik, lprof_algorithm
 
   implicit none
 
@@ -524,7 +524,7 @@ contains
     real(kind=r_def) :: const1, const2
     integer(tik)     :: id
 
-    if ( LPROF ) call start_timing( id, 'gravity_wave_alg')
+    if ( lprof_algorithm ) call start_timing( id, 'gravity_wave_alg')
 
     dt           = modeldb%config%timestepping%dt()
     bvf_square   = modeldb%config%initial_temperature%bvf_square()
@@ -625,7 +625,7 @@ contains
 
     nullify( mesh )
 
-    if ( LPROF ) call stop_timing( id, 'gravity_wave_alg' )
+    if ( lprof_algorithm ) call stop_timing( id, 'gravity_wave_alg' )
 
   end subroutine gravity_wave_alg_step
 

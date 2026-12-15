@@ -24,7 +24,7 @@ module adjt_mixed_schur_preconditioner_alg_mod
   use sci_iterative_solver_mod,         only: abstract_iterative_solver_type, &
                                               bicgstab_type
   use timing_mod,                       only: start_timing, stop_timing, &
-                                              tik, LPROF
+                                              tik, lprof_algorithm
   use finite_element_config_mod,        only: element_order_h, element_order_v
   use function_space_collection_mod,    only: function_space_collection
   use driver_modeldb_mod,               only: modeldb_type
@@ -113,7 +113,7 @@ contains
     real(kind=r_def) :: relative_diff, relative_diff_r_solver
     integer(kind=tik)           :: id
 
-    if ( LPROF ) call start_timing( id, 'adjt_mixed_schur_preconditioner_alg' )
+    if ( lprof_algorithm ) call start_timing( id, 'adjt_mixed_schur_preconditioner_alg' )
 
     ! --------------------------------------------------------------------------
     ! Setup
@@ -259,7 +259,7 @@ contains
     deallocate( pressure_preconditioner, pressure_solver, mixed_preconditioner, &
                 adj_pressure_preconditioner, adj_pressure_solver, adj_mixed_preconditioner )
 
-    if ( LPROF ) call stop_timing( id, 'adjt_mixed_schur_preconditioner_alg' )
+    if ( lprof_algorithm ) call stop_timing( id, 'adjt_mixed_schur_preconditioner_alg' )
 
   end subroutine adjt_mixed_schur_preconditioner_alg
 

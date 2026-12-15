@@ -36,7 +36,7 @@ contains
 
     use electric_main_kernel_mod,  only: electric_main_kernel_type
     use mr_indices_mod,            only: imr_ci, imr_s, imr_g, nummr
-    use timing_mod,                only: start_timing, stop_timing, tik, LPROF
+    use timing_mod,                only: start_timing, stop_timing, tik, lprof_algorithm
     use log_mod,                   only: log_event, LOG_LEVEL_INFO
 
     implicit none
@@ -75,7 +75,7 @@ contains
     !--------------------------------------------------------------------------
     ! End of declarations and start of the subroutine actually doing something
     !--------------------------------------------------------------------------
-    if ( LPROF ) call start_timing( id, 'electric' )
+    if ( lprof_algorithm ) call start_timing( id, 'electric' )
 
     call log_event( 'slow_physics: Running Lightning Scheme', LOG_LEVEL_INFO )
 
@@ -115,7 +115,7 @@ contains
                                              fr1_mc_2d, fr2_mc_2d, gwp_2d,     &
                                              tiwp_2d ) )
 
-    if ( LPROF ) call stop_timing( id, 'electric' )
+    if ( lprof_algorithm ) call stop_timing( id, 'electric' )
 
     !---------------------------
     ! Output Diagnostics

@@ -31,7 +31,7 @@ module tl_wind_transport_alg_mod
   use mesh_mod,                       only: mesh_type
   use operator_mod,                   only: operator_type
   use timing_mod,                     only: start_timing, stop_timing, &
-                                            tik, LPROF
+                                            tik, lprof_algorithm
   use transport_config_mod,           only: broken_w2_projection
   use tl_transport_controller_mod,    only: tl_transport_controller_type
   use tl_transport_field_mod,         only: tl_transport_field
@@ -103,7 +103,7 @@ contains
     integer(i_def) :: coord_system
     real(r_def)    :: scaled_radius
 
-    if ( LPROF ) call start_timing( id, 'tl_wind_transport' )
+    if ( lprof_algorithm ) call start_timing( id, 'tl_wind_transport' )
 
     config => tl_transport_controller%get_config()
 
@@ -250,7 +250,7 @@ contains
 
     end if ! si_momentum_equation
 
-    if ( LPROF ) call stop_timing( id, 'tl_wind_transport' )
+    if ( lprof_algorithm ) call stop_timing( id, 'tl_wind_transport' )
 
   end subroutine tl_wind_transport_alg
 

@@ -28,7 +28,7 @@ module moisture_conservation_alg_mod
   use sci_geometric_constants_mod,     only: get_coordinates, &
                                              get_panel_id
   use timing_mod,                      only: start_timing, stop_timing, &
-                                             tik, LPROF
+                                             tik, lprof_diagnostics
 
   implicit none
 
@@ -82,7 +82,7 @@ contains
     type(mesh_type), pointer :: shifted_mesh => null()
     integer(tik)             :: id
 
-    if ( LPROF ) call start_timing( id, 'diags.moisture_conservation' )
+    if ( lprof_diagnostics ) call start_timing( id, 'diags.moisture_conservation' )
 
     element_order_h = rho_d%get_element_order_h()
     element_order_v = rho_d%get_element_order_v()
@@ -139,7 +139,7 @@ contains
     call log_event( log_scratch_space, LOG_LEVEL_INFO )
 
     nullify( chi, panel_id, w3_fs, w3_fs, mesh, shifted_mesh, chi_shifted )
-    if ( LPROF ) call stop_timing( id, 'diags.moisture_conservation' )
+    if ( lprof_diagnostics ) call stop_timing( id, 'diags.moisture_conservation' )
 
   end subroutine moisture_conservation_alg
 

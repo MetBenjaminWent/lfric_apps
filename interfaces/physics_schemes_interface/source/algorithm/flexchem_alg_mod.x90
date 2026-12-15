@@ -12,7 +12,7 @@ module flexchem_alg_mod
   use field_collection_mod,          only: field_collection_type
   use log_mod,                       only: log_event, LOG_LEVEL_INFO
   use timing_mod,                    only: start_timing, stop_timing, &
-                                           tik, LPROF
+                                           tik, lprof_algorithm, lprof_diagnostics
 
   implicit none
 
@@ -55,7 +55,7 @@ contains
     type( field_type ), pointer :: vo
     integer( tik )              :: id_chem, id_diags
 
-    if ( LPROF ) call start_timing( id_chem, 'chemistry.flexchem' )
+    if ( lprof_algorithm ) call start_timing( id_chem, 'chemistry.flexchem' )
 
     call log_event( 'Running flexible chemistry scheme', LOG_LEVEL_INFO )
 
@@ -82,8 +82,8 @@ contains
                                               ) )
     end if
 
-    if ( LPROF ) call stop_timing( id_chem, 'chemistry.flexchem' )
-    if ( LPROF ) call start_timing( id_diags, 'diags.flexchem' )
+    if ( lprof_algorithm ) call stop_timing( id_chem, 'chemistry.flexchem' )
+    if ( lprof_diagnostics ) call start_timing( id_diags, 'diags.flexchem' )
 
     ! Diagnostics
     call h2o%write_field('chemistry__h2o')
@@ -100,7 +100,7 @@ contains
     call tio%write_field('chemistry__tio')
     call vo%write_field('chemistry__vo')
 
-    if ( LPROF ) call stop_timing( id_diags, 'diags.flexchem' )
+    if ( lprof_diagnostics ) call stop_timing( id_diags, 'diags.flexchem' )
 
   end subroutine flexchem_alg
 

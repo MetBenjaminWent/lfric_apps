@@ -27,7 +27,8 @@ program name_transport
   use name_transport_driver_mod, only: initialise_name_transport, &
                                        step_name_transport,       &
                                        finalise_name_transport
-  use timing_mod,                only: init_timing, final_timing
+  use timing_wrapper_mod,        only: initialise_timing, &
+                                       finalise_timing
 
   implicit none
 
@@ -59,11 +60,14 @@ program name_transport
   write(log_scratch_space, '("        i_def kind = ", I0)') kind(1_i_def)
   call log_event( log_scratch_space , log_level_info )
 
-  subroutine_timers = modeldb%config%io%subroutine_timers()
+  subroutine_timers = modeldb%config%profiling%subroutine_timers()
   timer_output_path = modeldb%config%io%timer_output_path()
 
-  call init_timing( modeldb%mpi%get_comm(), subroutine_timers, &
-                    program_name, timer_output_path )
+  call initialise_timing( modeldb%mpi%get_comm(), subroutine_timers, &
+                          modeldb%config%profiling%time_casim(), &
+                          modeldb%config%profiling%time_jules(), &
+                          modeldb%config%profiling%time_socrates(), &
+                          modeldb%config%profiling%time_ukca() )
 
   call init_collections()
   call init_time( modeldb )
@@ -86,7 +90,7 @@ program name_transport
 
   call final_time( modeldb )
   call final_collections()
-  call final_timing( program_name )
+  call finalise_timing()
   call final_logger( program_name )
   call final_config()
   call final_comm( modeldb )

@@ -20,7 +20,8 @@ program ngarch
   use log_mod,                     only : log_event,       &
                                           log_level_trace, &
                                           log_scratch_space
-  use timing_mod,                  only : init_timing, final_timing
+  use timing_wrapper_mod,          only : initialise_timing, &
+                                          finalise_timing
 
   use ngarch_mod,            only : ngarch_required_namelists
   use gungho_driver_mod,     only : initialise, finalise, step
@@ -72,11 +73,14 @@ program ngarch
                     modeldb%mpi%get_comm(), &
                     application_name )
 
-  subroutine_timers = modeldb%config%io%subroutine_timers()
+  subroutine_timers = modeldb%config%profiling%subroutine_timers()
   timer_output_path = modeldb%config%io%timer_output_path()
 
-  call init_timing( modeldb%mpi%get_comm(), subroutine_timers, &
-                    application_name, timer_output_path )
+  call initialise_timing( modeldb%mpi%get_comm(), subroutine_timers, &
+                          modeldb%config%profiling%time_casim(), &
+                          modeldb%config%profiling%time_jules(), &
+                          modeldb%config%profiling%time_socrates(), &
+                          modeldb%config%profiling%time_ukca() )
 
   call init_collections()
   call init_time( modeldb )
@@ -94,7 +98,7 @@ program ngarch
   call finalise( application_name, modeldb )
   call final_time( modeldb )
   call final_collections()
-  call final_timing( application_name )
+  call finalise_timing()
   call final_logger( application_name )
   call final_config()
   call final_comm( modeldb )
